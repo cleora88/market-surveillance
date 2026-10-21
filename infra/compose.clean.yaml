@@ -1,0 +1,12 @@
+# Isolated acceptance environment; used only with -p market-surveillance-cleancheck.
+services:
+  redpanda:
+    ports: !override ['127.0.0.1:19093:19092']
+  questdb:
+    ports: !override ['127.0.0.1:9001:9000','127.0.0.1:8813:8812']
+  grafana:
+    ports: !override ['127.0.0.1:3002:3000']
+  dagster-web:
+    ports: !override ['127.0.0.1:3003:3000']
+  jobmanager:
+    ports: !override ['127.0.0.1:8082:8081']

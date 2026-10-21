@@ -1,0 +1,122 @@
+[
+  {
+    "dashboard": "market",
+    "panel": "One-minute candles",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Latest trade in selected interval",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Traded volume / minute",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Five-minute trade-price average",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Price movement / minute",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Daily summaries",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "alerts",
+    "panel": "Alert history",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "alerts",
+    "panel": "Price context",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "alerts",
+    "panel": "Data-quality events",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "replay",
+    "panel": "Replayed trades",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "replay",
+    "panel": "Replay processing delay",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "replay",
+    "panel": "Replayed candles",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "replay",
+    "panel": "Reproduced alerts",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Service heartbeat age",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Running Flink jobs",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Recent input throughput",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Processing delay",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Pending Redis alerts",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Rejected / stale data",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Quarantine",
+    "status": 200,
+    "errors": []
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "run_id": "replay-1d6021f5e06d",
+    "events": 360,
+    "speed": 10,
+    "elapsed_seconds": 19.964514502000384,
+    "candles": 15,
+    "averages": 35,
+    "processed_alerts": 3,
+    "status": "completed",
+    "p50_ms": 93.0,
+    "p95_ms": 138,
+    "end_to_end_events_per_second": 18.031993713843082,
+    "live_candles_unchanged": true
+  },
+  {
+    "run_id": "replay-47db9a647d6c",
+    "events": 360,
+    "speed": 100,
+    "elapsed_seconds": 5.821850335000363,
+    "candles": 15,
+    "averages": 35,
+    "processed_alerts": 3,
+    "status": "completed",
+    "p50_ms": 1378.5,
+    "p95_ms": 2756,
+    "end_to_end_events_per_second": 61.836010767181214,
+    "live_candles_unchanged": true
+  }
+]

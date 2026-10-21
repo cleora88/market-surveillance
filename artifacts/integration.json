@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "run_id": "test-5f350d7578",
+  "expected_candle": {
+    "open_price": 100,
+    "high": 104,
+    "low": 99,
+    "close_price": 102,
+    "volume": 40000,
+    "trade_count": 4,
+    "change_pct": 2
+  },
+  "normalized_events": 5,
+  "rules": [
+    "price-change-v1",
+    "spread-v1",
+    "volume-v1"
+  ],
+  "seconds": 6.527629899000203
+}

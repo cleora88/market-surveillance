@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "job_id": "0ace6ea95c7a2e2cd27075b325ff59eb",
+  "same_job": true,
+  "checkpoint_before": 38,
+  "restored_checkpoint": 38,
+  "records_before": 9350,
+  "records_after": 9368
+}

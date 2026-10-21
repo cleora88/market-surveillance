@@ -1,0 +1,198 @@
+name: market-surveillance
+x-app: &app
+  build: .
+  image: market-surveillance-app:local
+  restart: unless-stopped
+  env_file: .env
+  environment: &app-env
+    KAFKA_BOOTSTRAP: redpanda:9092
+    QUESTDB_URL: http://questdb:9000
+    REDIS_URL: redis://redis:6379/0
+    FLINK_GATEWAY: http://sql-gateway:8083
+    FLINK_REST: http://jobmanager:8081
+    SYNTHETIC_URL: ws://synthetic-feed:8765
+    DAGSTER_HOME: /var/dagster
+  volumes:
+    - dagster-data:/var/dagster
+    - ./dagster.yaml:/var/dagster/dagster.yaml:ro
+    - ./fixtures:/app/fixtures:ro
+    - ./artifacts:/app/artifacts
+  depends_on:
+    bootstrap:
+      condition: service_completed_successfully
+  healthcheck:
+    test: [CMD, python, -m, market, health]
+    interval: 20s
+    timeout: 10s
+    retries: 5
+    start_period: 60s
+
+x-flink-env: &flink-env
+  FLINK_PROPERTIES: |
+    jobmanager.rpc.address: jobmanager
+    rest.address: jobmanager
+    rest.bind-address: 0.0.0.0
+    taskmanager.numberOfTaskSlots: 8
+    parallelism.default: 1
+    jobmanager.memory.process.size: 1600m
+    taskmanager.memory.process.size: 3072m
+    state.checkpoints.dir: file:///checkpoints
+    execution.checkpointing.interval: 15s
+    execution.checkpointing.mode: EXACTLY_ONCE
+    execution.checkpointing.externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+    restart-strategy.type: fixed-delay
+    restart-strategy.fixed-delay.attempts: 10
+    restart-strategy.fixed-delay.delay: 10s
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.1.5
+    command: [redpanda, start, --mode, dev-container, --smp, '1', --memory, 768M, --reserve-memory, 0M, --overprovisioned, --node-id, '0', --check=false, --kafka-addr, 'internal://0.0.0.0:9092,external://0.0.0.0:19092', --advertise-kafka-addr, 'internal://redpanda:9092,external://localhost:19092']
+    ports: ['127.0.0.1:19092:19092']
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+    healthcheck:
+      test: [CMD, rpk, cluster, health, -X, brokers=localhost:9092]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    restart: unless-stopped
+
+  questdb:
+    image: questdb/questdb:8.3.3
+    ports: ['127.0.0.1:9000:9000', '127.0.0.1:8812:8812']
+    volumes: [questdb-data:/var/lib/questdb]
+    environment:
+      QDB_TELEMETRY_ENABLED: 'false'
+      QDB_SHARED_WORKER_COUNT: '2'
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.2-alpine
+    command: [redis-server, --appendonly, 'yes', --appendfsync, always]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  bootstrap:
+    <<: *app
+    command: [python, -m, market, bootstrap]
+    restart: 'no'
+    healthcheck: {disable: true}
+    depends_on:
+      redpanda: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      questdb: {condition: service_started}
+
+  jobmanager:
+    build: infra/flink
+    image: market-surveillance-flink:local
+    command: jobmanager
+    ports: ['127.0.0.1:8081:8081']
+    environment: *flink-env
+    volumes: [flink-checkpoints:/checkpoints]
+    restart: unless-stopped
+
+  taskmanager:
+    image: market-surveillance-flink:local
+    command: taskmanager
+    depends_on: [jobmanager]
+    environment: *flink-env
+    volumes: [flink-checkpoints:/checkpoints]
+    restart: unless-stopped
+
+  sql-gateway:
+    image: market-surveillance-flink:local
+    entrypoint: [/opt/flink/bin/sql-gateway.sh]
+    command: [start-foreground, -Dsql-gateway.endpoint.rest.address=0.0.0.0, -Dexecution.target=remote, -Drest.address=jobmanager]
+    environment: *flink-env
+    depends_on: [jobmanager, taskmanager]
+    restart: unless-stopped
+
+  synthetic-feed:
+    <<: *app
+    command: [python, -m, market, feed]
+    healthcheck: {disable: true}
+
+  collector:
+    <<: *app
+    command: [python, -m, market, collector]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: collector
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      synthetic-feed: {condition: service_started}
+
+  sinks:
+    <<: *app
+    command: [python, -m, market, sinks]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: sinks
+
+  alerts:
+    <<: *app
+    command: [python, -m, market, alerts]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: alerts
+
+  monitor:
+    <<: *app
+    command: [python, -m, market, monitor]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: monitor
+
+  dagster-web:
+    <<: *app
+    command: [dagster-webserver, -h, 0.0.0.0, -p, '3000', -m, market.orchestration]
+    ports: ['127.0.0.1:3001:3000']
+    healthcheck:
+      test: [CMD, python, -c, "import requests; requests.get('http://localhost:3000/server_info',timeout=5).raise_for_status()"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  dagster-daemon:
+    <<: *app
+    command: [dagster-daemon, run, -m, market.orchestration]
+    healthcheck: {disable: true}
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      sql-gateway: {condition: service_started}
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    ports: ['127.0.0.1:3000:3000']
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-market-demo-change-me}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/market.json
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [questdb]
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://localhost:3000/api/health']
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  redpanda-data:
+  questdb-data:
+  redis-data:
+  flink-checkpoints:
+  dagster-data:
+  grafana-data:

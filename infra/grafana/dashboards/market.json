@@ -1,0 +1,455 @@
+{
+  "uid": "market-overview",
+  "title": "Market Surveillance | Overview",
+  "tags": [
+    "Big Data",
+    "UIR",
+    "Market Surveillance"
+  ],
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "timezone": "Africa/Casablanca",
+  "refresh": "5s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "mode",
+        "label": "Mode",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT DISTINCT mode FROM market_events",
+        "definition": "SELECT DISTINCT mode FROM market_events",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "synthetic",
+          "value": "synthetic"
+        }
+      },
+      {
+        "name": "symbol",
+        "label": "Symbol",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "AAPL",
+          "value": "AAPL"
+        }
+      },
+      {
+        "name": "run",
+        "label": "Run",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "definition": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "refresh": 1,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "title": "MARKET SURVEILLANCE",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "description": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Synthetic data is a simulation.** Select mode, instrument, run and time range above. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Synthetic data is a simulation.** Select mode, instrument, run and time range above. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)"
+      },
+      "id": 1
+    },
+    {
+      "title": "One-minute candles",
+      "type": "candlestick",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 16,
+        "h": 10
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "candles",
+        "candleStyle": "candles",
+        "colorStrategy": "open-close",
+        "fields": {
+          "open": "open",
+          "high": "high",
+          "low": "low",
+          "close": "close",
+          "volume": "volume"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,open_price AS open,high,low,close_price AS close,volume\n                     FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Latest trade in selected interval",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 5,
+        "w": 8,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND event_type='trade' ORDER BY ts DESC LIMIT 1",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "Traded volume / minute",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 16,
+        "y": 10,
+        "w": 8,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,volume FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "title": "Five-minute trade-price average",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "Five-minute hopping average of trade prices, emitted every minute; not a volume-weighted average.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,average_price FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='sma5' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 5
+    },
+    {
+      "title": "Price movement / minute",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,change_pct FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 6
+    },
+    {
+      "title": "Daily summaries",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts,instrument,market_date,open_price,close_price,change_pct,alert_count,quality_count,trade_count FROM daily_summaries WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 50",
+          "rawQuery": true,
+          "format": "table",
+          "editorMode": "code"
+        }
+      ],
+      "id": 7
+    }
+  ],
+  "links": [
+    {
+      "title": "Market",
+      "url": "/d/market-overview",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Alerts",
+      "url": "/d/market-alerts",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Pipeline",
+      "url": "/d/market-health",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Replay",
+      "url": "/d/market-replay",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    }
+  ]
+}

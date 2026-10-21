@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Market surveillance
+    orgId: 1
+    folder: Market Surveillance
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /var/lib/grafana/dashboards

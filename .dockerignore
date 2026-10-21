@@ -1,0 +1,10 @@
+.git
+.venv
+.venv312
+.env
+artifacts
+output
+__pycache__
+.pytest_cache
+*.log
+tmp

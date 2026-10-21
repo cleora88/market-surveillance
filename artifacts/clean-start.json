@@ -1,0 +1,8 @@
+{
+  "fresh_volumes": true,
+  "market_records": 766,
+  "integration": "passed",
+  "automatic_dagster_submission": true,
+  "status": "passed",
+  "project": "market-surveillance-cleancheck"
+}

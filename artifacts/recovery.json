@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scope": "QuestDB/Redis/alert-consumer ordinary restart",
+  "before_records": 8475,
+  "after_records": 8638,
+  "pending_survived_restart": 1,
+  "recovered_alert_id": "recovery-ce3ae5efa0",
+  "feed_run_preserved": true,
+  "pending_output": "0"
+}

@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: QuestDB
+    uid: questdb
+    type: postgres
+    url: questdb:8812
+    user: admin
+    isDefault: true
+    editable: false
+    jsonData:
+      database: qdb
+      sslmode: disable
+      postgresVersion: 1200
+      timescaledb: false
+    secureJsonData:
+      password: quest

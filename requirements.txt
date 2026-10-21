@@ -1,0 +1,13 @@
+confluent-kafka==2.12.2
+websockets==15.0.1
+redis==6.4.0
+requests==2.32.5
+dagster==1.12.22
+dagster-webserver==1.12.22
+pytest==8.4.2
+PyYAML==6.0.3
+# Keep Dagster's GraphQL dependencies on a mutually compatible release line.
+gql==3.5.3
+graphql-core==3.2.6
+graphene==3.4.3
+yarl==1.20.1

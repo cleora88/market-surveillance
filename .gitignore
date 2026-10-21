@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+.venv312/
+.pytest_cache/
+data/
+logs/
+artifacts/
+secrets/
+*.log
+
+tmp/
+output/*.zip
+
