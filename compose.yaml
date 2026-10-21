@@ -113,6 +113,7 @@ services:
     restart: unless-stopped
 
   synthetic-feed:
+    profiles: [testing]
     <<: *app
     command: [python, -m, market, feed]
     healthcheck: {disable: true}
@@ -125,7 +126,6 @@ services:
       SERVICE_NAME: collector
     depends_on:
       bootstrap: {condition: service_completed_successfully}
-      synthetic-feed: {condition: service_started}
 
   sinks:
     <<: *app

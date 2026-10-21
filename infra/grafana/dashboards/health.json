@@ -25,16 +25,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT mode FROM market_events",
-        "definition": "SELECT DISTINCT mode FROM market_events",
+        "query": "SELECT 'live'",
+        "definition": "SELECT 'live'",
         "refresh": 1,
         "sort": 1,
         "multi": false,
         "includeAll": false,
         "current": {
-          "text": "synthetic",
-          "value": "synthetic"
-        }
+          "text": "live",
+          "value": "live"
+        },
+        "hide": 2
       },
       {
         "name": "symbol",
@@ -44,8 +45,8 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
-        "definition": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
         "refresh": 1,
         "sort": 1,
         "multi": false,
@@ -53,7 +54,8 @@
         "current": {
           "text": "AAPL",
           "value": "AAPL"
-        }
+        },
+        "hide": 2
       },
       {
         "name": "run",
@@ -63,12 +65,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
-        "definition": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "query": "SELECT '.*'",
+        "definition": "SELECT '.*'",
         "refresh": 1,
         "sort": 0,
         "multi": false,
-        "includeAll": false
+        "includeAll": false,
+        "hide": 2,
+        "current": {
+          "text": "All live sessions",
+          "value": ".*"
+        }
       }
     ]
   },
@@ -492,10 +499,10 @@
     },
     {
       "title": "Replay",
-      "url": "/d/market-replay",
+      "url": "/d/market-replay?var-mode=replay",
       "type": "link",
       "keepTime": true,
-      "includeVars": true
+      "includeVars": false
     }
   ]
 }

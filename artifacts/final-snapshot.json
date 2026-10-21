@@ -1,16 +1,16 @@
 {
   "status": "passed",
-  "recorded_epoch_ms": 1792545139481,
+  "recorded_epoch_ms": 1792585579369,
   "services": [
     {
       "Command": "\"python -m market al\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "healthy",
-      "ID": "33dd3769fcb7",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "com.docker.compose.container-number=1,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/binds/3/Target=/app/artifacts,desktop.docker.io/ports.scheme=v2,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.replace=alerts-1,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/3/SourceKind=hostFile,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.config-hash=a2dfdbf657b03232705cdfef96b8e9ec84605f2cf05be3df2b11be17d7fb7063,com.docker.compose.service=alerts,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/2/SourceKind=hostFile",
+      "ID": "7d3114897666",
+      "Image": "market-surveillance-app:local",
+      "Labels": "com.docker.compose.replace=alerts-1,com.docker.compose.config-hash=fd9be63a21950f4a8e14317634c2a61088b56c87fb305c698cbd07c416d57cc1,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=alerts,com.docker.compose.version=5.6.0,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,desktop.docker.io/binds/0/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/0/Target=/app/fixtures,desktop.docker.io/binds/3/Target=/var/dagster/dagster.yaml,com.docker.compose.container-number=1,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/app/artifacts,desktop.docker.io/ports.scheme=v2,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,com.docker.compose.oneoff=False",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-alerts-1",
@@ -19,21 +19,21 @@
       "Ports": "",
       "Project": "market-surveillance",
       "Publishers": [],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "alerts",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes (healthy)"
+      "Status": "Up 44 seconds (healthy)"
     },
     {
       "Command": "\"python -m market co\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:51 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "healthy",
-      "ID": "3e06820057e7",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.replace=collector-1,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/3/Target=/app/artifacts,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.config-hash=068bbbfd4a18fba8c30baec1db3bf631b3b62556a40674e87b17425f4238ad44,com.docker.compose.service=collector,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,synthetic-feed:service_started:false",
+      "ID": "2b3dbc0eea65",
+      "Image": "market-surveillance-app:local",
+      "Labels": "com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.container-number=1,com.docker.compose.project=market-surveillance,com.docker.compose.replace=collector-1,com.docker.compose.service=collector,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/ports.scheme=v2,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/3/Target=/app/artifacts,com.docker.compose.config-hash=34e80aca5491eaf20d5502f3b468b7e3e253b08fe467bc70cf88ba88fbcd9c54,com.docker.compose.version=5.6.0,desktop.docker.io/binds/2/Target=/app/fixtures,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,com.docker.compose.oneoff=False",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-collector-1",
@@ -42,21 +42,21 @@
       "Ports": "",
       "Project": "market-surveillance",
       "Publishers": [],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "collector",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes (healthy)"
+      "Status": "Up 45 seconds (healthy)"
     },
     {
       "Command": "\"dagster-daemon run \u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "",
-      "ID": "6f2bb2558b2e",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.replace=dagster-daemon-1,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,sql-gateway:service_started:false,com.docker.compose.oneoff=False,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=dagster-daemon,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=d8a2aebb8c861666eea4ec0b6cf4be614d6f5dca9d580612989f86a2dc161308,com.docker.compose.project=market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/binds/3/SourceKind=hostFile,desktop.docker.io/binds/3/Target=/app/artifacts,com.docker.compose.container-number=1",
+      "ID": "1564b43ac5b2",
+      "Image": "market-surveillance-app:local",
+      "Labels": "desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,com.docker.compose.container-number=1,com.docker.compose.depends_on=sql-gateway:service_started:false,bootstrap:service_completed_successfully:false,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/2/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/3/Target=/app/fixtures,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.replace=dagster-daemon-1,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=06024ea33bf1a8260dfa19c7a5ce62b5ed77071590736b43353d91c051140779,com.docker.compose.project=market-surveillance,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.oneoff=False,com.docker.compose.service=dagster-daemon,desktop.docker.io/binds/0/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/0/Target=/app/artifacts",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-dagster-daemon-1",
@@ -65,21 +65,21 @@
       "Ports": "",
       "Project": "market-surveillance",
       "Publishers": [],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "dagster-daemon",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes"
+      "Status": "Up 44 seconds"
     },
     {
       "Command": "\"dagster-webserver -\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "healthy",
-      "ID": "c3ab7e1650fc",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/3/Target=/app/artifacts,desktop.docker.io/ports/3000/tcp=127.0.0.1:3001,com.docker.compose.container-number=1,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=0ba58e2570fe0f41bbb470f9d7f27b9d9fc5febdcb15b53efc8fe98b5c5d9fbe,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,desktop.docker.io/binds/2/SourceKind=hostFile,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.replace=dagster-web-1,com.docker.compose.service=dagster-web",
+      "ID": "7b040da7857d",
+      "Image": "market-surveillance-app:local",
+      "Labels": "com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,com.docker.compose.replace=dagster-web-1,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.config-hash=678cb34060c76bed52848a660f673b5a982846dc3940ab2e5982151ac3678c79,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/binds/3/Target=/app/artifacts,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.service=dagster-web,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/ports/3000/tcp=127.0.0.1:3001",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-dagster-web-1",
@@ -95,11 +95,11 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "dagster-web",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes (healthy)"
+      "Status": "Up 45 seconds (healthy)"
     },
     {
       "Command": "\"/run.sh\"",
@@ -109,7 +109,7 @@
       "Health": "healthy",
       "ID": "ea92d98e3c0d",
       "Image": "grafana/grafana:12.1.1",
-      "Labels": "desktop.docker.io/binds/2/SourceKind=hostFile,maintainer=Grafana Labs <hello@grafana.com>,com.docker.compose.oneoff=False,com.docker.compose.service=grafana,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/ports/3000/tcp=127.0.0.1:3000,org.opencontainers.image.source=https://github.com/grafana/grafana,com.docker.compose.config-hash=60bbe55e241ff51d9bc9bab31b1b04f13932754243cbe4cf76ecb9b1d4597c7d,com.docker.compose.depends_on=questdb:service_started:false,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\infra\\grafana\\provisioning,desktop.docker.io/binds/1/Target=/etc/grafana/provisioning,desktop.docker.io/binds/2/Target=/var/lib/grafana/dashboards,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.replace=grafana-1,com.docker.compose.version=5.6.0,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\infra\\grafana\\dashboards,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.image=sha256:5749a0e982878aedaa2d320ed14d3bdce7a040a938f482258670009d419a597f,com.docker.compose.project=market-surveillance",
+      "Labels": "com.docker.compose.container-number=1,com.docker.compose.depends_on=questdb:service_started:false,com.docker.compose.image=sha256:5749a0e982878aedaa2d320ed14d3bdce7a040a938f482258670009d419a597f,com.docker.compose.replace=grafana-1,com.docker.compose.service=grafana,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/var/lib/grafana/dashboards,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=60bbe55e241ff51d9bc9bab31b1b04f13932754243cbe4cf76ecb9b1d4597c7d,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\infra\\grafana\\provisioning,desktop.docker.io/binds/1/Target=/etc/grafana/provisioning,maintainer=Grafana Labs <hello@grafana.com>,org.opencontainers.image.source=https://github.com/grafana/grafana,com.docker.compose.oneoff=False,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\infra\\grafana\\dashboards,desktop.docker.io/ports/3000/tcp=127.0.0.1:3000",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-grafana-1",
@@ -125,11 +125,11 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "29 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "grafana",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes (healthy)"
+      "Status": "Up 30 minutes (healthy)"
     },
     {
       "Command": "\"/docker-entrypoint.\u2026\"",
@@ -138,8 +138,8 @@
       "ExitCode": 0,
       "Health": "",
       "ID": "157ee7473d5b",
-      "Image": "market-surveillance-flink:local",
-      "Labels": "com.docker.compose.config-hash=cf6fd4b32108897ee51f59d9cd51e7db8b6908dc2dddfba0a23231212752080c,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=jobmanager,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8081/tcp=127.0.0.1:8081,org.opencontainers.image.version=22.04",
+      "Image": "sha256:2267408f35439a65a484c4fe76d39ff0d13bd5a289981794ec37731353851175",
+      "Labels": "org.opencontainers.image.version=22.04,com.docker.compose.config-hash=cf6fd4b32108897ee51f59d9cd51e7db8b6908dc2dddfba0a23231212752080c,com.docker.compose.depends_on=,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=jobmanager,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/ports/8081/tcp=127.0.0.1:8081",
       "LocalVolumes": "1",
       "Mounts": "market-surveil\u2026",
       "Name": "market-surveillance-jobmanager-1",
@@ -155,21 +155,21 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "22 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "jobmanager",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes"
+      "Status": "Up 30 minutes"
     },
     {
       "Command": "\"python -m market mo\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "healthy",
-      "ID": "71f6612b7411",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "com.docker.compose.project=market-surveillance,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/app/fixtures,desktop.docker.io/binds/3/Target=/app/artifacts,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=monitor,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=4c2e2f5b72fc81af514127b742cd5453b6d94df321e7e7ead4165a9180a13ba1,com.docker.compose.container-number=1,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.oneoff=False,com.docker.compose.replace=monitor-1,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70",
+      "ID": "b456fda0cad1",
+      "Image": "market-surveillance-app:local",
+      "Labels": "desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=c45852febfe0f5429f343285bd3586ac93f734a057e7c185f53d4e12cbfabcc6,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/0/Target=/app/fixtures,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/1/Target=/app/artifacts,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.service=monitor,com.docker.compose.container-number=1,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/binds/0/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.replace=monitor-1,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/SourceKind=hostFile,desktop.docker.io/binds/3/Target=/var/dagster/dagster.yaml",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-monitor-1",
@@ -178,11 +178,11 @@
       "Ports": "",
       "Project": "market-surveillance",
       "Publishers": [],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "monitor",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes (healthy)"
+      "Status": "Up 45 seconds (healthy)"
     },
     {
       "Command": "\"/docker-entrypoint.\u2026\"",
@@ -192,7 +192,7 @@
       "Health": "",
       "ID": "578b91f2423c",
       "Image": "questdb/questdb:8.3.3",
-      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8812/tcp=127.0.0.1:8812,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=questdb,desktop.docker.io/ports/9000/tcp=127.0.0.1:9000,com.docker.compose.config-hash=17711b8ec61a7267e25a14e3eb033ee886282558bca99322f0c9dc45d004dc0c,com.docker.compose.image=sha256:7a9ed75d84398929d1c74a95110b0135b017b4e16cfed3b04962c4d7542b7a82,com.docker.compose.oneoff=False",
+      "Labels": "com.docker.compose.config-hash=17711b8ec61a7267e25a14e3eb033ee886282558bca99322f0c9dc45d004dc0c,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:7a9ed75d84398929d1c74a95110b0135b017b4e16cfed3b04962c4d7542b7a82,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=questdb,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8812/tcp=127.0.0.1:8812,desktop.docker.io/ports/9000/tcp=127.0.0.1:9000",
       "LocalVolumes": "1",
       "Mounts": "market-surveil\u2026",
       "Name": "market-surveillance-questdb-1",
@@ -214,11 +214,11 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "31 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "questdb",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes"
+      "Status": "Up 30 minutes"
     },
     {
       "Command": "\"docker-entrypoint.s\u2026\"",
@@ -228,7 +228,7 @@
       "Health": "healthy",
       "ID": "7adbd12a06d3",
       "Image": "redis:7.4.2-alpine",
-      "Labels": "com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=redis,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=371619ace263f441bd89487929d016fc6edd0fc40f44f178d3479b7c473eb188,com.docker.compose.depends_on=,com.docker.compose.image=sha256:519f0189dfdee3bc0bad61fb265fe73d864b5c64020e6579ad48a45c49965635,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.replace=redis-1,com.docker.compose.container-number=1",
+      "Labels": "com.docker.compose.service=redis,desktop.docker.io/ports.scheme=v2,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:519f0189dfdee3bc0bad61fb265fe73d864b5c64020e6579ad48a45c49965635,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.replace=redis-1,com.docker.compose.version=5.6.0,com.docker.compose.config-hash=371619ace263f441bd89487929d016fc6edd0fc40f44f178d3479b7c473eb188,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance",
       "LocalVolumes": "1",
       "Mounts": "market-surveil\u2026",
       "Name": "market-surveillance-redis-1",
@@ -244,11 +244,11 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "26 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "redis",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes (healthy)"
+      "Status": "Up 30 minutes (healthy)"
     },
     {
       "Command": "\"/entrypoint.sh redp\u2026\"",
@@ -258,7 +258,7 @@
       "Health": "healthy",
       "ID": "4353804316a4",
       "Image": "docker.redpanda.com/redpandadata/redpanda:v25.1.5",
-      "Labels": "com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.version=5.6.0,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=e69ad2b8b7c6b4fb31461b110d08e29933bbbb3e13deb708ba149f3a90a6127b,com.docker.compose.depends_on=,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=redpanda,desktop.docker.io/ports/19092/tcp=127.0.0.1:19092,org.opencontainers.image.authors=Redpanda Data <hi@redpanda.com>,com.docker.compose.container-number=1,com.docker.compose.image=sha256:5bd3744d9139874084175f76430ed4a2f757277ad53ce82b97c50d5f2ab8954b",
+      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=redpanda,desktop.docker.io/ports.scheme=v2,com.docker.compose.depends_on=,com.docker.compose.image=sha256:5bd3744d9139874084175f76430ed4a2f757277ad53ce82b97c50d5f2ab8954b,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.version=5.6.0,desktop.docker.io/ports/19092/tcp=127.0.0.1:19092,org.opencontainers.image.authors=Redpanda Data <hi@redpanda.com>,com.docker.compose.config-hash=e69ad2b8b7c6b4fb31461b110d08e29933bbbb3e13deb708ba149f3a90a6127b,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance",
       "LocalVolumes": "1",
       "Mounts": "market-surveil\u2026",
       "Name": "market-surveillance-redpanda-1",
@@ -274,21 +274,21 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "26 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "redpanda",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes (healthy)"
+      "Status": "Up 30 minutes (healthy)"
     },
     {
       "Command": "\"python -m market si\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
+      "CreatedAt": "2026-10-21 12:25:28 +0000 +00",
       "Engine": "",
       "ExitCode": 0,
       "Health": "healthy",
-      "ID": "aaf22eb251d1",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.oneoff=False,com.docker.compose.replace=sinks-1,com.docker.compose.service=sinks,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.project=market-surveillance,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.container-number=1,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,desktop.docker.io/binds/3/Target=/app/artifacts,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=44c1f50bbd3ee4124bfd33f4208822f561f62401dd98ea0d3baa7b9e788a61dd,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/2/Target=/app/fixtures",
+      "ID": "b005c5befff1",
+      "Image": "market-surveillance-app:local",
+      "Labels": "com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/var/dagster/dagster.yaml,com.docker.compose.config-hash=e8c7ba5a2637c2d15cfae0d3e75937b815d413533c76ac2a7fecff798d234726,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=sinks,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/3/Target=/app/fixtures,desktop.docker.io/ports.scheme=v2,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.image=sha256:9ae0a789d138eaa666c775c5ce577787ad31a2cff34668981032175e3b805032,desktop.docker.io/binds/0/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.replace=sinks-1,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/0/Target=/app/artifacts,com.docker.compose.container-number=1,com.docker.compose.project=market-surveillance",
       "LocalVolumes": "1",
       "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
       "Name": "market-surveillance-sinks-1",
@@ -297,11 +297,11 @@
       "Ports": "",
       "Project": "market-surveillance",
       "Publishers": [],
-      "RunningFor": "6 minutes ago",
+      "RunningFor": "48 seconds ago",
       "Service": "sinks",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 6 minutes (healthy)"
+      "Status": "Up 45 seconds (healthy)"
     },
     {
       "Command": "\"/opt/flink/bin/sql-\u2026\"",
@@ -310,8 +310,8 @@
       "ExitCode": 0,
       "Health": "",
       "ID": "d61ede568225",
-      "Image": "market-surveillance-flink:local",
-      "Labels": "com.docker.compose.config-hash=2e3ed46081527f30abd2434799f27e941c2f3ecf54656dff09a78bc85fb87e07,com.docker.compose.container-number=1,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,org.opencontainers.image.version=22.04,com.docker.compose.depends_on=taskmanager:service_started:false,jobmanager:service_started:false,com.docker.compose.oneoff=False,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=sql-gateway,desktop.docker.io/ports.scheme=v2",
+      "Image": "sha256:2267408f35439a65a484c4fe76d39ff0d13bd5a289981794ec37731353851175",
+      "Labels": "com.docker.compose.oneoff=False,com.docker.compose.service=sql-gateway,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=2e3ed46081527f30abd2434799f27e941c2f3ecf54656dff09a78bc85fb87e07,com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.version=5.6.0,org.opencontainers.image.version=22.04,com.docker.compose.container-number=1,com.docker.compose.depends_on=taskmanager:service_started:false,jobmanager:service_started:false,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30",
       "LocalVolumes": "0",
       "Mounts": "",
       "Name": "market-surveillance-sql-gateway-1",
@@ -333,34 +333,11 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "22 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "sql-gateway",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes"
-    },
-    {
-      "Command": "\"python -m market fe\u2026\"",
-      "CreatedAt": "2026-10-21 01:05:47 +0000 +00",
-      "Engine": "",
-      "ExitCode": 0,
-      "Health": "",
-      "ID": "41908619a4f5",
-      "Image": "sha256:8d1aaa94479c004a6115fb9d49dfe524c1170e5608624912249827a60addcaff",
-      "Labels": "desktop.docker.io/binds/3/SourceKind=hostFile,com.docker.compose.container-number=1,desktop.docker.io/binds/1/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\dagster.yaml,desktop.docker.io/binds/3/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\artifacts,desktop.docker.io/ports.scheme=v2,com.docker.compose.image=sha256:7fb0b69506ec28584b29ddf4e621f2ccbcae8a678988f5041758af962a0e2c70,com.docker.compose.project=market-surveillance,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.replace=synthetic-feed-1,desktop.docker.io/binds/1/Target=/var/dagster/dagster.yaml,desktop.docker.io/binds/2/Source=C:\\Users\\User\\Documents\\New project\\market-surveillance\\fixtures,desktop.docker.io/binds/3/Target=/app/artifacts,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.config-hash=625225040e3d94854e96fb9dac1c5404fc54965de80f2bf7afef887f9e87f05e,com.docker.compose.depends_on=bootstrap:service_completed_successfully:false,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.service=synthetic-feed,com.docker.compose.version=5.6.0,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/binds/2/Target=/app/fixtures",
-      "LocalVolumes": "1",
-      "Mounts": "/run/desktop/m\u2026,/run/desktop/m\u2026,market-surveil\u2026,/run/desktop/m\u2026",
-      "Name": "market-surveillance-synthetic-feed-1",
-      "Names": "market-surveillance-synthetic-feed-1",
-      "Networks": "market-surveillance_default",
-      "Ports": "",
-      "Project": "market-surveillance",
-      "Publishers": [],
-      "RunningFor": "6 minutes ago",
-      "Service": "synthetic-feed",
-      "Size": "0B",
-      "State": "running",
-      "Status": "Up 6 minutes"
+      "Status": "Up 30 minutes"
     },
     {
       "Command": "\"/docker-entrypoint.\u2026\"",
@@ -369,8 +346,8 @@
       "ExitCode": 0,
       "Health": "",
       "ID": "d13c2f893063",
-      "Image": "market-surveillance-flink:local",
-      "Labels": "com.docker.compose.project=market-surveillance,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=taskmanager,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.version=22.04,com.docker.compose.container-number=1,com.docker.compose.depends_on=jobmanager:service_started:false,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30,com.docker.compose.version=5.6.0,com.docker.compose.config-hash=3afa3eb36f5fd483754d65b3421bc2bf686399cf29ca9d34af7933ab9e41928d,com.docker.compose.oneoff=False",
+      "Image": "sha256:2267408f35439a65a484c4fe76d39ff0d13bd5a289981794ec37731353851175",
+      "Labels": "com.docker.compose.config-hash=3afa3eb36f5fd483754d65b3421bc2bf686399cf29ca9d34af7933ab9e41928d,com.docker.compose.container-number=1,com.docker.compose.project=market-surveillance,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.version=22.04,com.docker.compose.depends_on=jobmanager:service_started:false,com.docker.compose.image=sha256:58e976b46b66aab8c691e477f98bf4e1fa7e743ba33b60006e8494d9d2dd7a30,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\User\\Documents\\New project\\market-surveillance\\compose.yaml,com.docker.compose.project.working_dir=C:\\Users\\User\\Documents\\New project\\market-surveillance,com.docker.compose.service=taskmanager,com.docker.compose.version=5.6.0",
       "LocalVolumes": "1",
       "Mounts": "market-surveil\u2026",
       "Name": "market-surveillance-taskmanager-1",
@@ -392,44 +369,22 @@
           "Protocol": "tcp"
         }
       ],
-      "RunningFor": "22 minutes ago",
+      "RunningFor": "12 hours ago",
       "Service": "taskmanager",
       "Size": "0B",
       "State": "running",
-      "Status": "Up 7 minutes"
+      "Status": "Up 30 minutes"
     }
   ],
   "flink_jobs": [
     {
-      "jid": "e9e6107ce1656f01009646c6dbfd11fb",
-      "name": "market-live-analytics",
-      "start-time": 1792544714696,
-      "end-time": -1,
-      "duration": 422509,
-      "state": "RUNNING",
-      "last-modification": 1792544716911,
-      "tasks": {
-        "running": 19,
-        "canceling": 0,
-        "canceled": 0,
-        "total": 19,
-        "created": 0,
-        "scheduled": 0,
-        "deploying": 0,
-        "reconciling": 0,
-        "finished": 0,
-        "initializing": 0,
-        "failed": 0
-      }
-    },
-    {
-      "jid": "e4108a62a3ae0078810e27c98003c29e",
-      "name": "market-replay-test-5f350d7578-analytics",
-      "start-time": 1792545105740,
-      "end-time": 1792545113434,
-      "duration": 7694,
+      "jid": "8b061453ed7b7f8bf88f90fa30be7ddf",
+      "name": "market-replay-test-517be4e78a-analytics",
+      "start-time": 1792584071876,
+      "end-time": 1792584079176,
+      "duration": 7300,
       "state": "CANCELED",
-      "last-modification": 1792545113434,
+      "last-modification": 1792584079176,
       "tasks": {
         "running": 0,
         "canceling": 0,
@@ -443,170 +398,269 @@
         "initializing": 0,
         "failed": 0
       }
+    },
+    {
+      "jid": "f34a1d9d14b131249586060d20fce8a9",
+      "name": "market-replay-real-demo-20261021-analytics",
+      "start-time": 1792585574013,
+      "end-time": -1,
+      "duration": 3051,
+      "state": "RUNNING",
+      "last-modification": 1792585574212,
+      "tasks": {
+        "running": 9,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 9,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "155f3207432204205a93f2d4b4efdb89",
+      "name": "market-replay-test-dc7d0502a4-analytics",
+      "start-time": 1792583784276,
+      "end-time": 1792583936011,
+      "duration": 151735,
+      "state": "CANCELED",
+      "last-modification": 1792583936011,
+      "tasks": {
+        "running": 0,
+        "canceling": 0,
+        "canceled": 19,
+        "total": 19,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "32dd7dc2c5dc8f5bc601d76caf4f5054",
+      "name": "market-replay-test-3428c3e53c-analytics",
+      "start-time": 1792585140351,
+      "end-time": 1792585147852,
+      "duration": 7501,
+      "state": "CANCELED",
+      "last-modification": 1792585147852,
+      "tasks": {
+        "running": 0,
+        "canceling": 0,
+        "canceled": 9,
+        "total": 9,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "c6034b248221cc88838772cff1c2a2ed",
+      "name": "market-live-analytics",
+      "start-time": 1792583775032,
+      "end-time": 1792585159919,
+      "duration": 1384887,
+      "state": "CANCELED",
+      "last-modification": 1792585159919,
+      "tasks": {
+        "running": 0,
+        "canceling": 0,
+        "canceled": 19,
+        "total": 19,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "dfd1cd8bef720716e06f8f0691173f5b",
+      "name": "market-live-analytics",
+      "start-time": 1792585181314,
+      "end-time": -1,
+      "duration": 395750,
+      "state": "RUNNING",
+      "last-modification": 1792585181654,
+      "tasks": {
+        "running": 9,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 9,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
     }
   ],
-  "feed_age_ms": 161,
+  "feed_age_ms": 2526,
   "table_counts": {
-    "market_events": 15190,
-    "indicators": 598,
-    "alert_events": 370,
-    "quality_events": 5,
-    "quarantine": 4,
-    "daily_summaries": 10
+    "market_events": 30235,
+    "indicators": 1162,
+    "alert_events": 768,
+    "quality_events": 10,
+    "quarantine": 7,
+    "daily_summaries": 23
   },
   "resources": [
     {
-      "BlockIO": "0B / 664kB",
-      "CPUPerc": "1.49%",
-      "Container": "3e06820057e7603d64ae2355721e197163969c0a6bdd8820337248d87fcc4e29",
-      "ID": "3e06820057e7",
+      "BlockIO": "0B / 668kB",
+      "CPUPerc": "0.01%",
+      "Container": "2b3dbc0eea65cf858ad8dbe91de78bea283d94cf2e4d8277d2b507a62426e8b4",
+      "ID": "2b3dbc0eea65",
       "MemPerc": "0.17%",
-      "MemUsage": "27.04MiB / 15.44GiB",
+      "MemUsage": "27.34MiB / 15.44GiB",
       "Name": "market-surveillance-collector-1",
-      "NetIO": "2.72MB / 6.03MB",
+      "NetIO": "14.8kB / 13.3kB",
       "PIDs": "5"
     },
     {
-      "BlockIO": "0B / 647kB",
-      "CPUPerc": "3.07%",
-      "Container": "aaf22eb251d1020130917f48855b4b5d0c2ab4b926f113160402fe3ef1a89f6f",
-      "ID": "aaf22eb251d1",
-      "MemPerc": "0.19%",
-      "MemUsage": "30.21MiB / 15.44GiB",
-      "Name": "market-surveillance-sinks-1",
-      "NetIO": "30.2MB / 35.9MB",
-      "PIDs": "5"
-    },
-    {
-      "BlockIO": "0B / 647kB",
-      "CPUPerc": "0.31%",
-      "Container": "33dd3769fcb77e74971aee28c591ed6a4151a552c2122eebd1af2b8518d1f303",
-      "ID": "33dd3769fcb7",
-      "MemPerc": "0.17%",
-      "MemUsage": "26.21MiB / 15.44GiB",
-      "Name": "market-surveillance-alerts-1",
-      "NetIO": "785kB / 1.02MB",
-      "PIDs": "1"
-    },
-    {
-      "BlockIO": "0B / 647kB",
-      "CPUPerc": "0.00%",
-      "Container": "71f6612b7411ec3904b64c78faad1c0b224bcea02e6fc1bb94d3d098051f23d0",
-      "ID": "71f6612b7411",
-      "MemPerc": "0.16%",
-      "MemUsage": "25.21MiB / 15.44GiB",
-      "Name": "market-surveillance-monitor-1",
-      "NetIO": "480kB / 677kB",
-      "PIDs": "1"
-    },
-    {
-      "BlockIO": "852kB / 2.46MB",
-      "CPUPerc": "1.10%",
-      "Container": "c3ab7e1650fccc9c30cd4e8189499c6cc12e2d1b5701c70c16e3cece0d65278b",
-      "ID": "c3ab7e1650fc",
-      "MemPerc": "1.45%",
-      "MemUsage": "229.5MiB / 15.44GiB",
-      "Name": "market-surveillance-dagster-web-1",
-      "NetIO": "343kB / 164kB",
-      "PIDs": "34"
-    },
-    {
-      "BlockIO": "0B / 664kB",
-      "CPUPerc": "0.42%",
-      "Container": "41908619a4f518fc5d94fc6013c65c883c595aac02dc8f123053f3f3e310542f",
-      "ID": "41908619a4f5",
-      "MemPerc": "0.16%",
-      "MemUsage": "25.26MiB / 15.44GiB",
-      "Name": "market-surveillance-synthetic-feed-1",
-      "NetIO": "440kB / 703kB",
-      "PIDs": "2"
-    },
-    {
-      "BlockIO": "0B / 5.5MB",
-      "CPUPerc": "1.03%",
-      "Container": "6f2bb2558b2eb75aca4a0395f9e337b8d211bb6d707f905f9b77872b7072eaaa",
-      "ID": "6f2bb2558b2e",
-      "MemPerc": "1.99%",
-      "MemUsage": "315.2MiB / 15.44GiB",
+      "BlockIO": "0B / 1.72MB",
+      "CPUPerc": "8.19%",
+      "Container": "1564b43ac5b24dab5caa78d366a5d4899e3dbc27c0cb5693b2ffc92ff68cd674",
+      "ID": "1564b43ac5b2",
+      "MemPerc": "1.31%",
+      "MemUsage": "206.3MiB / 15.44GiB",
       "Name": "market-surveillance-dagster-daemon-1",
-      "NetIO": "10.7kB / 8.32kB",
-      "PIDs": "63"
+      "NetIO": "4.2kB / 773B",
+      "PIDs": "36"
     },
     {
-      "BlockIO": "0B / 48.5MB",
-      "CPUPerc": "0.08%",
+      "BlockIO": "0B / 651kB",
+      "CPUPerc": "0.00%",
+      "Container": "b456fda0cad16d0ab99069d41c330c90296bd0adf9a42820b2cbfa8eda4f7372",
+      "ID": "b456fda0cad1",
+      "MemPerc": "0.16%",
+      "MemUsage": "25.1MiB / 15.44GiB",
+      "Name": "market-surveillance-monitor-1",
+      "NetIO": "73kB / 91.5kB",
+      "PIDs": "1"
+    },
+    {
+      "BlockIO": "0B / 2.43MB",
+      "CPUPerc": "1.29%",
+      "Container": "7b040da7857dd89ece49f12a95350de4ba3e523f009e3f36b4304755c53e4992",
+      "ID": "7b040da7857d",
+      "MemPerc": "1.61%",
+      "MemUsage": "254.6MiB / 15.44GiB",
+      "Name": "market-surveillance-dagster-web-1",
+      "NetIO": "143kB / 173kB",
+      "PIDs": "42"
+    },
+    {
+      "BlockIO": "0B / 651kB",
+      "CPUPerc": "0.19%",
+      "Container": "7d31148976666106ef39b7517972a5427ad31cb49546ca6ab973b6fdabd7c684",
+      "ID": "7d3114897666",
+      "MemPerc": "0.17%",
+      "MemUsage": "26.18MiB / 15.44GiB",
+      "Name": "market-surveillance-alerts-1",
+      "NetIO": "80.1kB / 100kB",
+      "PIDs": "1"
+    },
+    {
+      "BlockIO": "0B / 651kB",
+      "CPUPerc": "0.32%",
+      "Container": "b005c5befff1f69e0cd283df8c12ba742edf592c84a9ab2a925b278b6c8cc38f",
+      "ID": "b005c5befff1",
+      "MemPerc": "0.17%",
+      "MemUsage": "27.08MiB / 15.44GiB",
+      "Name": "market-surveillance-sinks-1",
+      "NetIO": "958kB / 729kB",
+      "PIDs": "5"
+    },
+    {
+      "BlockIO": "0B / 59.8MB",
+      "CPUPerc": "0.12%",
       "Container": "d61ede56822573aadb6f16e99732bcc4126234d12a400bfb38b028fd21fc17c9",
       "ID": "d61ede568225",
-      "MemPerc": "4.42%",
-      "MemUsage": "698.7MiB / 15.44GiB",
+      "MemPerc": "6.74%",
+      "MemUsage": "1.04GiB / 15.44GiB",
       "Name": "market-surveillance-sql-gateway-1",
-      "NetIO": "167kB / 6.38MB",
-      "PIDs": "80"
+      "NetIO": "459kB / 17.3MB",
+      "PIDs": "83"
     },
     {
-      "BlockIO": "0B / 177MB",
-      "CPUPerc": "5.27%",
+      "BlockIO": "0B / 1.6GB",
+      "CPUPerc": "1.31%",
       "Container": "d13c2f893063ce24f5c29358175cf6c4101fdd1f4aba036575dcb43dbb5e3450",
       "ID": "d13c2f893063",
-      "MemPerc": "8.20%",
-      "MemUsage": "1.265GiB / 15.44GiB",
+      "MemPerc": "9.51%",
+      "MemUsage": "1.468GiB / 15.44GiB",
       "Name": "market-surveillance-taskmanager-1",
-      "NetIO": "15.9MB / 17.9MB",
-      "PIDs": "171"
+      "NetIO": "50.8MB / 68.9MB",
+      "PIDs": "179"
     },
     {
-      "BlockIO": "0B / 35MB",
-      "CPUPerc": "0.63%",
+      "BlockIO": "20.5kB / 69.3MB",
+      "CPUPerc": "1.00%",
       "Container": "157ee7473d5b0cc38721422f208d4bac6a0d83d422efa40d3885d58ad157597f",
       "ID": "157ee7473d5b",
-      "MemPerc": "4.51%",
-      "MemUsage": "712.3MiB / 15.44GiB",
+      "MemPerc": "6.98%",
+      "MemUsage": "1.077GiB / 15.44GiB",
       "Name": "market-surveillance-jobmanager-1",
-      "NetIO": "16.9MB / 7.93MB",
-      "PIDs": "152"
+      "NetIO": "63.3MB / 24MB",
+      "PIDs": "166"
     },
     {
-      "BlockIO": "0B / 165MB",
-      "CPUPerc": "1.62%",
+      "BlockIO": "0B / 530MB",
+      "CPUPerc": "0.86%",
       "Container": "7adbd12a06d3cff2241825501c9f7dddfb462012896e98ef2fc81894c0a21e69",
       "ID": "7adbd12a06d3",
-      "MemPerc": "0.02%",
-      "MemUsage": "3.875MiB / 15.44GiB",
+      "MemPerc": "0.03%",
+      "MemUsage": "4.125MiB / 15.44GiB",
       "Name": "market-surveillance-redis-1",
-      "NetIO": "17.8MB / 10.4MB",
+      "NetIO": "57.2MB / 33.7MB",
       "PIDs": "6"
     },
     {
-      "BlockIO": "312MB / 87.5MB",
-      "CPUPerc": "2.42%",
+      "BlockIO": "1.3GB / 281MB",
+      "CPUPerc": "0.85%",
       "Container": "4353804316a47180538b61e06af3bd7533f1283d4a3120baeefa64264d9ed2f0",
       "ID": "4353804316a4",
-      "MemPerc": "1.12%",
-      "MemUsage": "177MiB / 15.44GiB",
+      "MemPerc": "1.44%",
+      "MemUsage": "227.3MiB / 15.44GiB",
       "Name": "market-surveillance-redpanda-1",
-      "NetIO": "24MB / 32.9MB",
+      "NetIO": "51.7MB / 84.8MB",
       "PIDs": "3"
     },
     {
-      "BlockIO": "0B / 438kB",
-      "CPUPerc": "0.14%",
+      "BlockIO": "14.3MB / 3.11MB",
+      "CPUPerc": "0.21%",
       "Container": "ea92d98e3c0dd7dea6819230d83fc00313fbb79541f4937989e78814c96407fe",
       "ID": "ea92d98e3c0d",
-      "MemPerc": "0.73%",
-      "MemUsage": "115.9MiB / 15.44GiB",
+      "MemPerc": "0.78%",
+      "MemUsage": "123.9MiB / 15.44GiB",
       "Name": "market-surveillance-grafana-1",
-      "NetIO": "1.7MB / 1.08MB",
+      "NetIO": "24.2MB / 26.6MB",
       "PIDs": "24"
     },
     {
-      "BlockIO": "53.2kB / 61.9MB",
-      "CPUPerc": "24.74%",
+      "BlockIO": "467kB / 356MB",
+      "CPUPerc": "8.86%",
       "Container": "578b91f2423c119395b2e8a8f4201cbdeeadcb959c23edfd4faa04c30d440579",
       "ID": "578b91f2423c",
-      "MemPerc": "3.03%",
-      "MemUsage": "478.8MiB / 15.44GiB",
+      "MemPerc": "3.59%",
+      "MemUsage": "567MiB / 15.44GiB",
       "Name": "market-surveillance-questdb-1",
-      "NetIO": "17.7MB / 8.85MB",
+      "NetIO": "75MB / 41.1MB",
       "PIDs": "37"
     }
   ]

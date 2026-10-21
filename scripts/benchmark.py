@@ -20,7 +20,7 @@ def main():
     results=[]
     for speed in (10,100):
         finish=(datetime.fromisoformat(end.replace('Z','+00:00'))+timedelta(milliseconds=1)).isoformat()
-        result=replay(start=start,end=finish,symbols='',speed=speed)
+        result=replay(start=start,end=finish,symbols='',speed=speed,source_mode='synthetic')
         delays=query('SELECT persisted_ms-published_ms AS delay FROM market_events WHERE run_id='+sql_literal(result['run_id']))
         values=sorted(x['delay'] for x in delays if x['delay'] is not None)
         if values:

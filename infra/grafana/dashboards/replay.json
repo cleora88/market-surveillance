@@ -25,8 +25,8 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT mode FROM market_events",
-        "definition": "SELECT DISTINCT mode FROM market_events",
+        "query": "SELECT DISTINCT mode FROM market_events WHERE mode='replay'",
+        "definition": "SELECT DISTINCT mode FROM market_events WHERE mode='replay'",
         "refresh": 1,
         "sort": 1,
         "multi": false,
@@ -44,8 +44,8 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
-        "definition": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
         "refresh": 1,
         "sort": 1,
         "multi": false,
@@ -336,10 +336,10 @@
     },
     {
       "title": "Replay",
-      "url": "/d/market-replay",
+      "url": "/d/market-replay?var-mode=replay",
       "type": "link",
       "keepTime": true,
-      "includeVars": true
+      "includeVars": false
     }
   ]
 }

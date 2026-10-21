@@ -16,6 +16,7 @@ def main():
     parser.add_argument('--start', default='')
     parser.add_argument('--end', default='')
     parser.add_argument('--symbols', default='')
+    parser.add_argument('--source-mode', default='live', choices=['live','synthetic'])
     parser.add_argument('--speed', type=float, default=10)
     parser.add_argument('--run-id', default='')
     parser.add_argument('--path', default='fixtures/history.jsonl')
@@ -44,7 +45,7 @@ def main():
     else:
         from market import jobs
         if args.command == 'replay':
-            print(jobs.replay(args.start,args.end,args.symbols,args.speed,args.run_id))
+            print(jobs.replay(args.start,args.end,args.symbols,args.speed,args.run_id,args.source_mode))
         elif args.command == 'import':
             print(jobs.import_history(args.path))
         elif args.command == 'summary':

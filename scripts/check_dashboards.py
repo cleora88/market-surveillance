@@ -19,7 +19,7 @@ def main():
         dashboard=json.loads(path.read_text())
         for panel in dashboard['panels']:
             for target in panel.get('targets',[]):
-                sql=target['rawSql'].replace('${mode:sqlstring}',"'synthetic'").replace('${symbol:sqlstring}',"'AAPL'").replace('${run:regex}','.*')
+                sql=target['rawSql'].replace('${mode:sqlstring}',"'live'").replace('${symbol:sqlstring}',"'AAPL'").replace('${run:regex}','.*')
                 body={'from':str(int(time.time()*1000)-1800000),'to':str(int(time.time()*1000)),
                       'queries':[{**target,'rawSql':sql,'intervalMs':1000,'maxDataPoints':1000}]}
                 response=session.post(base+'/api/ds/query',json=body,timeout=30)

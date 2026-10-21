@@ -17,6 +17,7 @@ def streaming_job():
 
 
 class ReplayConfig(Config):
+    source_mode: str = 'live'
     start: str = ''
     end: str = ''
     symbols: str = ''

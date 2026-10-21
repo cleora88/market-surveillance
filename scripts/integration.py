@@ -50,13 +50,19 @@ def main():
     try:
         for event in [rows[0],rows[0],*rows[1:],crossed]:
             publish(p,prefix+'.raw',event)
+        for symbol, offsets in [('SPARSE1',[(120000,201.0)]),('SPARSE2',[(61000,303.0),(60000,302.0)])]:
+            for index,(offset,price) in enumerate(offsets):
+                publish(p,prefix+'.raw',dict(rows[0],instrument=symbol,event_id=run+symbol+str(index),event_ms=base+offset,price=price,quantity=1))
         publish(p,prefix+'.raw',dict(rows[-1],event_id=run+'-end',instrument='__watermark__',event_ms=base+360000))
-        where='run_id='+sql_literal(run)
+        where='run_id='+sql_literal(run)+" AND instrument='TEST'"
         candles=wait_for(lambda: query(f"SELECT * FROM indicators WHERE {where} AND indicator_type='ohlc'"),'candle')
         candle=candles[0]
         expected={'open_price':100,'high':104,'low':99,'close_price':102,'volume':40000,'trade_count':4,'change_pct':2}
         for k,v in expected.items():
             assert abs(candle[k]-v)<1e-6,(k,candle[k],v)
+        for symbol,expected_open,expected_close in [('SPARSE1',201,201),('SPARSE2',302,303)]:
+            sparse=wait_for(lambda: query(f"SELECT * FROM indicators WHERE run_id={sql_literal(run)} AND instrument={sql_literal(symbol)} AND indicator_type='ohlc'"),'sparse multi-symbol candle')[0]
+            assert sparse['open_price']==expected_open and sparse['close_price']==expected_close,sparse
         count=query(f'SELECT count() AS n FROM market_events WHERE {where}')[0]['n']
         assert count==5,('deduplication or quote handling failed',count)
         alerts=wait_for(lambda: query(f"SELECT * FROM alert_events WHERE {where} AND status='processed'"),'alerts')
@@ -75,7 +81,7 @@ def main():
         handle_alert(json.dumps(payload))
         time.sleep(2)
         assert query(f"SELECT count() AS n FROM alert_events WHERE {where} AND status='processed'")[0]['n']==len(alerts)
-        result=dict(status='passed',run_id=run,expected_candle=expected,normalized_events=count,
+        result=dict(status='passed',run_id=run,expected_candle=expected,normalized_events=count,sparse_symbols_verified=2,
                     rules=sorted({a['rule_id'] for a in alerts}),seconds=time.monotonic()-started)
         Path('artifacts').mkdir(exist_ok=True)
         Path('artifacts/integration.json').write_text(json.dumps(result,indent=2))

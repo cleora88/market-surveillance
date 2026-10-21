@@ -25,16 +25,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT mode FROM market_events",
-        "definition": "SELECT DISTINCT mode FROM market_events",
+        "query": "SELECT 'live'",
+        "definition": "SELECT 'live'",
         "refresh": 1,
         "sort": 1,
         "multi": false,
         "includeAll": false,
         "current": {
-          "text": "synthetic",
-          "value": "synthetic"
-        }
+          "text": "live",
+          "value": "live"
+        },
+        "hide": 2
       },
       {
         "name": "symbol",
@@ -44,8 +45,8 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
-        "definition": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
         "refresh": 1,
         "sort": 1,
         "multi": false,
@@ -63,12 +64,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
-        "definition": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "query": "SELECT '.*'",
+        "definition": "SELECT '.*'",
         "refresh": 1,
         "sort": 0,
         "multi": false,
-        "includeAll": false
+        "includeAll": false,
+        "hide": 2,
+        "current": {
+          "text": "All live sessions",
+          "value": ".*"
+        }
       }
     ]
   },
@@ -147,7 +153,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts,instrument,rule_id,severity,observed_value,threshold_value,reference_value,status,run_id FROM alert_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 200",
+          "rawSql": "SELECT ts,instrument,rule_id,severity,observed_value,threshold_value,reference_value,status,run_id FROM alert_events WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) ORDER BY ts DESC LIMIT 200",
           "rawQuery": true,
           "format": "table",
           "editorMode": "code"
@@ -199,7 +205,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND event_type='trade' ORDER BY ts",
+          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND event_type='trade' ORDER BY ts",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -251,7 +257,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts,instrument,reason,event_id FROM quality_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 100",
+          "rawSql": "SELECT ts,instrument,reason,event_id FROM quality_events WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) ORDER BY ts DESC LIMIT 100",
           "rawQuery": true,
           "format": "table",
           "editorMode": "code"
@@ -284,10 +290,10 @@
     },
     {
       "title": "Replay",
-      "url": "/d/market-replay",
+      "url": "/d/market-replay?var-mode=replay",
       "type": "link",
       "keepTime": true,
-      "includeVars": true
+      "includeVars": false
     }
   ]
 }

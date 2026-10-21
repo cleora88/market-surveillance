@@ -1,6 +1,6 @@
 # Validation results — 21 October 2026
 
-The complete synthetic demonstration runs locally with all seven required technologies. Real Finnhub exchange reception remains unverified because no API key was supplied.
+The main project uses real Finnhub stock trades with all seven required technologies. Synthetic incident fixtures and historical benchmarks are testing evidence only. The live correction replaces candle window joins with one ordered aggregation and checks sparse multi-symbol windows. See artifacts/live-validation.json for real-data cross-checks.
 
 ## Acceptance evidence
 
@@ -8,7 +8,7 @@ The complete synthetic demonstration runs locally with all seven required techno
 | --- | --- | --- |
 | Linux unit/component suite | 24 passed, zero failures, zero skips | artifacts/final-tests.xml |
 | Deterministic streaming incident | Passed on main and fresh-volume stacks | artifacts/integration.json; artifacts/clean-integration.json |
-| Grafana data-source queries | All 20 panel targets passed | artifacts/dashboard-check.json |
+| Grafana data-source queries | All 21 panel targets passed | artifacts/dashboard-check.json |
 | Historical replay | Completed at 10x and 100x; closed live candles unchanged | artifacts/benchmark.json |
 | Dagster jobs | Import, quality, daily summary and replay completed; fresh-start watchdog automatically submitted Flink | Execution history in Dagster; artifacts/clean-start.json |
 | QuestDB/Redis recovery | Records retained; pending alert survived, was processed and acknowledged; feed session preserved | artifacts/recovery.json |
@@ -52,3 +52,9 @@ python scripts/collect_evidence.py
 ## Remaining external step
 
 Provide a user-owned Finnhub key in the ignored .env file and verify exchange/subscription entitlements before presenting real stock reception. Synthetic data must continue to be described as simulated. See provider-setup.md.
+
+## Live revision acceptance
+
+The single-aggregate candle implementation passed the sparse, out-of-order multi-symbol regression and the full incident fixture. Real Finnhub candles were independently compared with normalized source trades, requiring every finalized stored trade window to have a candle. All five configured symbols passed; the dated counts are in artifacts/live-validation.json.
+
+A separate replay of 57 previously received NVDA/GOOGL trades completed at requested 100x speed, producing eight candles and seventeen averages, with zero triggered alerts (not a failure). Its run is real-demo-20261021; actual replay/drain took about 5.28 seconds, excluding SQL submission. This is historical real data, not live reception.

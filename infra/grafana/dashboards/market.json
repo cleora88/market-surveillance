@@ -25,16 +25,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT mode FROM market_events",
-        "definition": "SELECT DISTINCT mode FROM market_events",
+        "query": "SELECT 'live'",
+        "definition": "SELECT 'live'",
         "refresh": 1,
         "sort": 1,
         "multi": false,
         "includeAll": false,
         "current": {
-          "text": "synthetic",
-          "value": "synthetic"
-        }
+          "text": "live",
+          "value": "live"
+        },
+        "hide": 2
       },
       {
         "name": "symbol",
@@ -44,8 +45,8 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
-        "definition": "SELECT DISTINCT instrument FROM market_events ORDER BY instrument",
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
         "refresh": 1,
         "sort": 1,
         "multi": false,
@@ -63,12 +64,17 @@
           "type": "postgres",
           "uid": "questdb"
         },
-        "query": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
-        "definition": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "query": "SELECT '.*'",
+        "definition": "SELECT '.*'",
         "refresh": 1,
         "sort": 0,
         "multi": false,
-        "includeAll": false
+        "includeAll": false,
+        "hide": 2,
+        "current": {
+          "text": "All live sessions",
+          "value": ".*"
+        }
       }
     ]
   },
@@ -82,7 +88,7 @@
         "w": 24,
         "h": 5
       },
-      "description": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Synthetic data is a simulation.** Select mode, instrument, run and time range above. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)",
+      "description": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Real Finnhub trades.** Select a stock and time range. Candles finalize after event-time progress; quiet periods have no invented trades. Bid/ask spread is unavailable from this trade feed. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)",
       "fieldConfig": {
         "defaults": {
           "unit": "short",
@@ -99,7 +105,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Synthetic data is a simulation.** Select mode, instrument, run and time range above. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)"
+        "content": "### Real-time market intelligence\nWebSocket \u2192 Redpanda \u2192 Flink SQL \u2192 QuestDB / Redis Streams \u2192 Grafana. **Real Finnhub trades.** Select a stock and time range. Candles finalize after event-time progress; quiet periods have no invented trades. Bid/ask spread is unavailable from this trade feed. [Open Dagster operations](http://localhost:3001) \u00b7 [Flink jobs](http://localhost:8081)"
       },
       "id": 1
     },
@@ -150,7 +156,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,open_price AS open,high,low,close_price AS close,volume\n                     FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawSql": "SELECT ts AS time,open_price AS open,high,low,close_price AS close,volume\n                     FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='ohlc' ORDER BY ts",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -205,7 +211,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND event_type='trade' ORDER BY ts DESC LIMIT 1",
+          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND event_type='trade' ORDER BY ts DESC LIMIT 1",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -257,7 +263,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,volume FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawSql": "SELECT ts AS time,volume FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='ohlc' ORDER BY ts",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -309,7 +315,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,average_price FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='sma5' ORDER BY ts",
+          "rawSql": "SELECT ts AS time,average_price FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='sma5' ORDER BY ts",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -361,7 +367,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts AS time,change_pct FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawSql": "SELECT ts AS time,change_pct FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='ohlc' ORDER BY ts",
           "rawQuery": true,
           "format": "time_series",
           "editorMode": "code"
@@ -413,13 +419,65 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts,instrument,market_date,open_price,close_price,change_pct,alert_count,quality_count,trade_count FROM daily_summaries WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 50",
+          "rawSql": "SELECT ts,instrument,market_date,open_price,close_price,change_pct,alert_count,quality_count,trade_count FROM daily_summaries WHERE mode='live' AND instrument IN (${symbol:sqlstring}) ORDER BY ts DESC LIMIT 50",
           "rawQuery": true,
           "format": "table",
           "editorMode": "code"
         }
       ],
       "id": 7
+    },
+    {
+      "title": "Latest received trade (UTC)",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "Last stored real trade, independent of the selected time range. No new trade means waiting, not a simulated price.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts,instrument,price,quantity,source FROM market_events WHERE mode='live' AND instrument IN (${symbol:sqlstring}) AND event_type='trade' ORDER BY ts DESC LIMIT 1",
+          "rawQuery": true,
+          "format": "table",
+          "editorMode": "code"
+        }
+      ],
+      "id": 8
     }
   ],
   "links": [
@@ -446,10 +504,10 @@
     },
     {
       "title": "Replay",
-      "url": "/d/market-replay",
+      "url": "/d/market-replay?var-mode=replay",
       "type": "link",
       "keepTime": true,
-      "includeVars": true
+      "includeVars": false
     }
   ]
 }

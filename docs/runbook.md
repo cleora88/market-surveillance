@@ -1,5 +1,7 @@
 # Runbook
 
+Live mode requires a private Finnhub key in `.env`. Synthetic startup is testing-only: `./scripts/start.ps1 -SyntheticTest`.
+
 ## Start
 
 Requirements: Docker Desktop with Linux containers, Docker Compose, internet for first image build, and enough free memory for the stack (target at least 10 GB available to Docker). Ports 3000, 3001, 8081, 9000, 8812 and 19092 must be free. This is local single-machine infrastructure.
@@ -41,7 +43,7 @@ docker compose exec -T sinks python -m market import
 docker compose exec -T sinks python -m market replay --speed 10
 ```
 
-For the bundled historical fixture use an explicit `--start` matching the file timestamps; the default replay reads the last five minutes. In Dagster, open `replay_job` → Launchpad and use:
+For the bundled historical fixture use an explicit `--start` matching the file timestamps; the default replay reads real live trades from the last five minutes. Add `--source-mode synthetic` only for fixture tests. In Dagster, open `replay_job` → Launchpad and use:
 
 ```yaml
 ops:

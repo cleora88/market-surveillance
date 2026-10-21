@@ -79,7 +79,9 @@ def daily_summary(day=''):
     return {'date': str(date), 'summaries': len(trades)}
 
 
-def replay(start='', end='', symbols='', speed=10.0, run_id=''):
+def replay(start='', end='', symbols='', speed=10.0, run_id='', source_mode='live'):
+    if source_mode not in ('live','synthetic'):
+        raise ValueError('source_mode must be live or synthetic')
     if not 0 < speed <= 1000:
         raise ValueError('Replay speed must be in (0, 1000]')
     run_id = run_id or 'replay-' + uuid.uuid4().hex[:12]
@@ -90,7 +92,7 @@ def replay(start='', end='', symbols='', speed=10.0, run_id=''):
     with lock:
         if not r.set('replay:used:' + run_id, '1', nx=True):
             raise ValueError('Run ID already used; choose a new run ID')
-        where = "mode <> 'replay'"
+        where = "mode="+sql_literal(source_mode)
         if start:
             datetime.fromisoformat(start.replace('Z', '+00:00'))
             where += ' AND ts >= ' + sql_literal(start)

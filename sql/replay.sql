@@ -56,28 +56,17 @@ CREATE TEMPORARY VIEW trade_windows AS
 CREATE TEMPORARY VIEW window_stats AS
            SELECT instrument, mode, run_id, source, window_start, window_end,
              MAX(price) AS high, MIN(price) AS low, SUM(quantity) AS volume,
-             COUNT(*) AS trade_count, AVG(price) AS average_price
+             COUNT(*) AS trade_count, AVG(price) AS average_price,
+             MIN(CONCAT(LPAD(CAST(event_ms AS STRING),20,'0'), RPAD(event_id,256,' '),CAST(price AS STRING))) AS first_trade,
+             MAX(CONCAT(LPAD(CAST(event_ms AS STRING),20,'0'), RPAD(event_id,256,' '),CAST(price AS STRING))) AS last_trade
            FROM trade_windows GROUP BY instrument, mode, run_id, source, window_start, window_end;
 
-CREATE TEMPORARY VIEW window_open AS SELECT * FROM (
-           SELECT instrument,mode,run_id,source,window_start,window_end,price,
-             ROW_NUMBER() OVER (PARTITION BY instrument,mode,run_id,source,window_start,window_end
-               ORDER BY event_time ASC, event_id ASC) AS rn FROM trade_windows) WHERE rn=1;
-
-CREATE TEMPORARY VIEW window_close AS SELECT * FROM (
-           SELECT instrument,mode,run_id,source,window_start,window_end,price,
-             ROW_NUMBER() OVER (PARTITION BY instrument,mode,run_id,source,window_start,window_end
-               ORDER BY event_time DESC, event_id DESC) AS rn FROM trade_windows) WHERE rn=1;
-
 CREATE TEMPORARY VIEW candles AS
-           SELECT s.*, o.price AS open_price, c.price AS close_price,
-              100.0*(c.price-o.price)/o.price AS change_pct
-           FROM window_stats s JOIN window_open o
-             ON s.instrument=o.instrument AND s.mode=o.mode AND s.run_id=o.run_id
-             AND s.source=o.source AND s.window_start=o.window_start AND s.window_end=o.window_end
-           JOIN window_close c
-             ON s.instrument=c.instrument AND s.mode=c.mode AND s.run_id=c.run_id
-             AND s.source=c.source AND s.window_start=c.window_start AND s.window_end=c.window_end;
+           SELECT *, CAST(SUBSTRING(first_trade,277) AS DOUBLE) AS open_price,
+             CAST(SUBSTRING(last_trade,277) AS DOUBLE) AS close_price,
+             100.0*(CAST(SUBSTRING(last_trade,277) AS DOUBLE)-CAST(SUBSTRING(first_trade,277) AS DOUBLE))
+                /CAST(SUBSTRING(first_trade,277) AS DOUBLE) AS change_pct
+           FROM window_stats;
 
 EXECUTE STATEMENT SET BEGIN
 INSERT INTO normalized_out SELECT schema_version,event_id,event_type,event_ms,ingested_ms,published_ms,instrument,price,quantity,bid,ask,currency,source,mode,run_id,feed_delay FROM accepted;

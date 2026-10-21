@@ -37,10 +37,19 @@ def panel(title, sql='', kind='timeseries', x=0, y=0, w=12, h=8, unit='short', d
 
 
 def dashboard(uid, title, panels, replay=False):
-    variables = [variable('mode', 'SELECT DISTINCT mode FROM market_events', 'replay' if replay else 'synthetic'),
-                 variable('symbol', 'SELECT DISTINCT instrument FROM market_events ORDER BY instrument', 'AAPL'),
+    variables = [variable('mode', "SELECT DISTINCT mode FROM market_events WHERE mode='replay'" if replay else "SELECT 'live'", 'replay' if replay else 'live'),
+                 variable('symbol', "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument", 'AAPL'),
                  variable('run', "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC")]
+    if not replay:
+        for item in panels:
+            for target in item.get('targets',[]):
+                target['rawSql']=target['rawSql'].replace("mode IN (${mode:sqlstring})", "mode='live'").replace(" AND run_id ~ '${run:regex}'",'')
     variables[-1]['sort']=0
+    if not replay:
+        variables[-1].update(hide=2, query="SELECT '.*'", definition="SELECT '.*'", current={'text':'All live sessions','value':'.*'})
+        variables[0]['hide']=2
+    if uid=='market-health':
+        for v in variables: v['hide']=2
     for i,p in enumerate(panels,1):
         p['id']=i
         if p['type']=='text' and p['gridPos']['y']==0:
@@ -50,7 +59,7 @@ def dashboard(uid, title, panels, replay=False):
     return dict(uid=uid,title=title,tags=['Big Data','UIR','Market Surveillance'],schemaVersion=41,
                 version=1,editable=True,timezone='Africa/Casablanca',refresh='5s',
                 time={'from':'now-30m','to':'now'},templating={'list':variables},panels=panels,
-                links=[{'title':n,'url':'/d/'+u,'type':'link','keepTime':True,'includeVars':True}
+                links=[{'title':n,'url':'/d/'+u+('?var-mode=replay' if u=='market-replay' else ''),'type':'link','keepTime':True,'includeVars':u!='market-replay'}
                        for u,n in [('market-overview','Market'),('market-alerts','Alerts'),
                                    ('market-health','Pipeline'),('market-replay','Replay')]])
 
@@ -58,7 +67,7 @@ def dashboard(uid, title, panels, replay=False):
 def main():
     intro = panel('MARKET SURVEILLANCE',kind='text',w=24,h=3,description=
         '### Real-time market intelligence\nWebSocket → Redpanda → Flink SQL → QuestDB / Redis Streams → Grafana. '
-        '**Synthetic data is a simulation.** Select mode, instrument, run and time range above. '
+        '**Real Finnhub trades.** Select a stock and time range. Candles finalize after event-time progress; quiet periods have no invented trades. Bid/ask spread is unavailable from this trade feed. '
         '[Open Dagster operations](http://localhost:3001) · [Flink jobs](http://localhost:8081)')
     candles_sql = f'''SELECT ts AS time,open_price AS open,high,low,close_price AS close,volume
                      FROM indicators WHERE $__timeFilter(ts) AND {FILTER} AND indicator_type='ohlc' ORDER BY ts'''
@@ -70,7 +79,8 @@ def main():
         panel('Traded volume / minute',f"SELECT ts AS time,volume FROM indicators WHERE $__timeFilter(ts) AND {FILTER} AND indicator_type='ohlc' ORDER BY ts",x=16,y=8,w=8,h=5),
         panel('Five-minute trade-price average',f"SELECT ts AS time,average_price FROM indicators WHERE $__timeFilter(ts) AND {FILTER} AND indicator_type='sma5' ORDER BY ts",y=13,unit='currencyUSD',description='Five-minute hopping average of trade prices, emitted every minute; not a volume-weighted average.'),
         panel('Price movement / minute',f"SELECT ts AS time,change_pct FROM indicators WHERE $__timeFilter(ts) AND {FILTER} AND indicator_type='ohlc' ORDER BY ts",x=12,y=13,unit='percent'),
-        panel('Daily summaries',f"SELECT ts,instrument,market_date,open_price,close_price,change_pct,alert_count,quality_count,trade_count FROM daily_summaries WHERE {FILTER} ORDER BY ts DESC LIMIT 50",'table',y=21,w=24)]
+        panel('Daily summaries',f"SELECT ts,instrument,market_date,open_price,close_price,change_pct,alert_count,quality_count,trade_count FROM daily_summaries WHERE mode IN (${{mode:sqlstring}}) AND instrument IN (${{symbol:sqlstring}}) ORDER BY ts DESC LIMIT 50",'table',y=21,w=24)]
+    market.append(panel('Latest received trade (UTC)', f"SELECT ts,instrument,price,quantity,source FROM market_events WHERE mode='live' AND instrument IN (${{symbol:sqlstring}}) AND event_type='trade' ORDER BY ts DESC LIMIT 1", 'table',y=29,w=24,description='Last stored real trade, independent of the selected time range. No new trade means waiting, not a simulated price.'))
     alerts = [panel('ALERT INVESTIGATION',kind='text',w=24,h=3,description='### Explain every incident\nSeverity, observed value and configured threshold are retained with each alert. **Processed** means persisted by the consumer; it does not mean a human reviewed it.'),
         panel('Alert history',f"SELECT ts,instrument,rule_id,severity,observed_value,threshold_value,reference_value,status,run_id FROM alert_events WHERE $__timeFilter(ts) AND {FILTER} ORDER BY ts DESC LIMIT 200",'table',y=3,w=24,h=11),
         panel('Price context',f"SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND {FILTER} AND event_type='trade' ORDER BY ts",y=14,w=16,unit='currencyUSD'),

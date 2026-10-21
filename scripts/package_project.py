@@ -16,11 +16,12 @@ def main():
         paths.extend((ROOT/folder).rglob('*'))
     artifacts={'final-tests.xml','integration.json','integration-primary.json','clean-integration.json',
                'clean-start.json','recovery.json','flink-recovery.json','benchmark.json',
-               'dashboard-check.json','final-snapshot.json','hardware.json'}
+               'dashboard-check.json','final-snapshot.json','hardware.json','live-validation.json'}
     paths.extend(ROOT/'artifacts'/name for name in artifacts)
-    paths.extend((ROOT/'artifacts/screenshots').glob('market.png'))
+    paths.extend((ROOT/'artifacts/screenshots').glob('live-final.png'))
     paths.extend((ROOT/'artifacts/screenshots').glob('dagster.png'))
     paths.extend((ROOT/'output/pdf').glob('*.pdf'))
+    paths.extend((ROOT/'output/presentation').glob('*.pptx'))
     with ZipFile(out,'w',ZIP_DEFLATED) as archive:
         for path in paths:
             if not path.is_file():
@@ -31,6 +32,7 @@ def main():
             include=(len(rel.parts)==1 and rel.name in allowed_root) or rel.parts[0] in allowed_dirs
             include=include or (rel.parts[0]=='artifacts' and path.suffix in ('.json','.xml','.png'))
             include=include or (rel.parts[:2]==('output','pdf') and path.suffix=='.pdf')
+            include=include or (rel.parts[:2]==('output','presentation') and path.suffix=='.pptx')
             if include:
                 archive.write(path,'market-surveillance/'+rel.as_posix())
     with ZipFile(out) as archive:

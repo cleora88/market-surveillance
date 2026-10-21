@@ -1,0 +1,367 @@
+{
+  "status": "passed",
+  "recorded_epoch_ms": 1792585576324,
+  "source": "finnhub",
+  "symbols": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "MSFT",
+    "NVDA"
+  ],
+  "real_trades": 185,
+  "verified_candles": 57,
+  "candle_symbols": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "MSFT",
+    "NVDA"
+  ],
+  "single_trade_candles": 27,
+  "errors": [],
+  "checked": [
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-0d2095f8d7",
+      "window_ms": 1792583580000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-0d2095f8d7",
+      "window_ms": 1792583580000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-0d2095f8d7",
+      "window_ms": 1792583640000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583760000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583760000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583760000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583820000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583880000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583880000,
+      "trade_count": 3
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583880000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792583940000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584000000,
+      "trade_count": 39
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584000000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584060000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584060000,
+      "trade_count": 9
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584120000,
+      "trade_count": 18
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584120000,
+      "trade_count": 3
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584120000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584120000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584180000,
+      "trade_count": 5
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584240000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584300000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "AMZN",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584300000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584300000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584300000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584360000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584420000,
+      "trade_count": 3
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584480000,
+      "trade_count": 5
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584480000,
+      "trade_count": 6
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584540000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584540000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584540000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584600000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "AMZN",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584660000,
+      "trade_count": 13
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584720000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584720000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584780000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584780000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584840000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584840000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584900000,
+      "trade_count": 3
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584960000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792584960000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-146d45f40d",
+      "window_ms": 1792585020000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585140000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585140000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "AMZN",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585200000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585200000,
+      "trade_count": 4
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585200000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585320000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585320000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "GOOGL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585380000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585380000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "MSFT",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585380000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "AMZN",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585380000,
+      "trade_count": 1
+    },
+    {
+      "instrument": "AAPL",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585500000,
+      "trade_count": 2
+    },
+    {
+      "instrument": "NVDA",
+      "run_id": "live-fb487a1bbd",
+      "window_ms": 1792585500000,
+      "trade_count": 1
+    }
+  ]
+}

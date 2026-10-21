@@ -36,6 +36,12 @@
     "errors": []
   },
   {
+    "dashboard": "market",
+    "panel": "Latest received trade (UTC)",
+    "status": 200,
+    "errors": []
+  },
+  {
     "dashboard": "alerts",
     "panel": "Alert history",
     "status": 200,

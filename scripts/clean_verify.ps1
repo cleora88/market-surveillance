@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
-$cleanArgs = @('compose','-p','market-surveillance-cleancheck','-f','compose.yaml','-f','infra/compose.clean.yaml')
+$cleanArgs = @('compose','--profile','testing','-p','market-surveillance-cleancheck','-f','compose.yaml','-f','infra/compose.clean.yaml')
 if (Test-Path -LiteralPath artifacts/integration.json) {
     Copy-Item -LiteralPath artifacts/integration.json -Destination artifacts/integration-primary.json
 }

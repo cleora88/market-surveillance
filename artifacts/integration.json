@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "run_id": "test-5f350d7578",
+  "run_id": "test-3428c3e53c",
   "expected_candle": {
     "open_price": 100,
     "high": 104,
@@ -11,10 +11,11 @@
     "change_pct": 2
   },
   "normalized_events": 5,
+  "sparse_symbols_verified": 2,
   "rules": [
     "price-change-v1",
     "spread-v1",
     "volume-v1"
   ],
-  "seconds": 6.527629899000203
+  "seconds": 6.536790595999719
 }

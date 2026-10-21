@@ -1,3 +1,11 @@
+## Live project revision
+
+- [x] Verify real Finnhub trades locally.
+- [x] Make live the default and opt the simulator into a testing profile.
+- [x] Replace candle window joins with one aggregation; verify sparse multi-symbol fixture.
+- [x] Remove live collector-session filtering; fix daily summaries.
+- [x] Final live candle cross-check (all five symbols), updated report and editable presentation.
+
 # Implementation checklist
 
 Mark a part complete only after its acceptance checks pass. Record actual measurements; never substitute estimates for test results.
@@ -30,7 +38,7 @@ Acceptance: all required services healthy; basic broker, database, stream, and U
 
 Acceptance: synthetic WebSocket events reach Redpanda; malformed payloads are quarantined and reconnect is verified. Finnhub adapter normalization is tested.
 
-- [ ] Demonstrate an authorized live-equity connection with user-owned Finnhub credentials (not supplied).
+- [x] Demonstrate an authorized live-equity connection with user-owned Finnhub credentials (all five symbols verified).
 
 ## Part 4 — Flink SQL analytics
 - [x] Define event-time processing, watermarks, idle partitions, and late-event policy.

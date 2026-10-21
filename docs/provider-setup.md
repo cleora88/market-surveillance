@@ -1,6 +1,6 @@
 # Real stock data: Finnhub adapter
 
-The code supports Finnhub equity trades over WebSocket. The synthetic feed is the credential-free default and is always labeled synthetic.
+The code supports Finnhub equity trades over WebSocket. Finnhub is the project default. The synthetic feed is an opt-in testing profile only.
 
 1. Obtain your own Finnhub API key and check your account's stock-exchange permissions, symbol/subscription limits and real-time versus delayed entitlements.
 2. Put the key in the ignored `.env` file:
@@ -23,6 +23,6 @@ The adapter subscribes with `{"type":"subscribe","symbol":"AAPL"}` and normalize
 
 This adapter assumes configured US equity symbols use USD. It intentionally does not accept arbitrary forex/crypto subscriptions under that assumption. Finnhub trade messages provide no bid/ask quote data here; spread alerts are demonstrated with the synthetic quote stream. A real quote provider would need its own adapter and entitlement.
 
-No API key was supplied during implementation. Live provider access must remain **unverified** until an authorized connection receives actual equity events. Do not describe synthetic data as live exchange prices.
+Live Finnhub reception was verified locally for all five configured stocks. Each classmate must supply their own private key. See artifacts/live-validation.json; provider entitlement and trade frequency are not guaranteed.
 
 Official protocol reference: https://finnhub.io/docs/api/websocket-trades
