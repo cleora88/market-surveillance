@@ -1,42 +1,37 @@
-# Decisions and environment
+# Design decisions
 
-## Accepted scope
+## Assigned stack
 
-- Keep all technologies from the assignment.
-- Grafana is the main frontend; Dagster provides operational controls.
-- Include indicators, anomaly detection, alert lifecycle, quality checks, historical replay, pipeline monitoring, and daily summaries.
-- Build in reviewable parts with acceptance checks.
-- Use synthetic stock events for reproducible development; retain a separate required real-stock provider milestone.
-- No custom React portal, automated trading, or prediction in the initial delivery.
+Retain WebSocket, Redpanda, Dagster, QuestDB, Redis Streams, Flink SQL, and Grafana. Python provides adapters and service integration. Grafana remains the frontend; a separate web application is outside the project scope.
 
-## Environment inspection — 2026-10-20
+## Live source and testing
 
-- Workspace: C:/Users/User/Documents/New project/market-surveillance
-- Docker CLI installed.
-- Docker Compose v5.1.4 available.
-- Docker Desktop Linux engine API unavailable during inspection. Container startup cannot be validated until the engine runs.
-- Host Python 3.14 available; container Python will be selected based on dependency compatibility.
-- Git available. This project has not been initialized as a Git repository.
+Finnhub trades are the default input. Synthetic data is an opt-in test profile and is labeled separately from live data. Replay defaults to previously collected live trades and uses isolated topics, a fresh Flink job, and its own run ID.
 
-## Decisions to resolve during implementation
+## Event-time analytics
 
-- Verify dependency/container versions and Flink Kafka connector compatibility.
-- Select an accessible equity WebSocket provider and confirm real-time/delayed entitlement.
-- Confirm machine resources before tuning parallelism and benchmark loads.
-- Choose precise threshold values, monetary types, watermark delay, late-data policy, retention and recovery settings; document their rationale and tests.
+Use UTC event timestamps, a five-second watermark, and first-observed event-ID deduplication with a 24-hour state TTL. Late events are recorded as quality events rather than changing finalized candles. A single aggregation computes OHLC to avoid joining independently finalized window outputs.
 
-## Verified environment — 2026-10-21
+VWAP is weighted by received trade quantity. Relative volume uses the mean of up to five preceding nonempty minute windows for the same source, stock, mode, and run. It excludes the current window and requires at least three prior windows and a positive baseline. The default alert ratio is 3.
 
-Docker Desktop Linux engine is running. All required service images built or downloaded successfully. The complete demo, 24 tests, incident fixture, replay benchmarks, restart/checkpoint recovery and fresh-volume startup passed. See validation.md for measured results. requirements.lock captures the verified Linux Python environment.
+## Persistence and recovery
 
-## University report preferences
+Use at-least-once transport with stable identities and idempotent sinks. Commit Redpanda offsets after successful persistence and acknowledge Redis alerts after their history is stored. Schema migrations add missing nullable columns without deleting existing data.
 
-When creating the final UIR report, read C:/Users/User/Documents/UIR/report_preferences.md and use C:/Users/User/Documents/UIR/UIR_logo.png. Student: Zouhair Eouichak. Default group: TP B.
+Task failures restore checkpoints within the same Flink job. A newly submitted job reprocesses retained broker history. This local deployment does not claim cross-system exactly-once delivery or high availability.
 
-## 2026 12 03 Eight enhancements
+## Monitoring and comparison
 
-Keep the assigned stack and existing rules. Add quantity-weighted prices and a per-stock trailing observed-volume baseline in Flink SQL, not Python. Use five preceding nonempty minute windows with a three-window warm-up; omit ratios when baseline volume is zero. Collector sessions keep baselines isolated after restarts.
+Report connecting, receiving, waiting, disconnected, and unknown telemetry states without inferring market opening hours. Compare only the trades received by this feed. Daily rankings use observed volume and absolute first-to-last movement per Casablanca calendar day; current-day results are provisional.
 
-Add explicit waiting/disconnected/unknown feed states rather than claiming the market is open or closed. Comparison and daily ranks describe only received trades. Schema changes are additive and preserve volume data. Do not remove old volumes or synthesize missing market activity.
+## Controlled recovery demonstration
 
-Demonstrate controlled recovery by pausing only the storage sink while live collection stays active. Recovery fixtures are labeled replay and stored separately. Run Docker control from the host, not from Dagster containers; no new Docker socket permissions are required.
+Pause only the sink and queue labeled replay records in an isolated normalized topic. Run Docker control from the host instead of granting containers access to the Docker socket. This demonstrates broker buffering and sink recovery; checkpoint recovery is tested separately.
+
+## Source and deliverables
+
+Keep application code, verification utilities, current documentation, and selected dated evidence in Git. Generated academic exports and local authoring helpers remain outside the public source tree. Source archives use tracked files by default; adding local deliverables requires an explicit option.
+
+## Verification maintenance
+
+The clean acceptance overlay sets synthetic mode explicitly so it does not depend on Finnhub access. The storage recovery script checks the collector session rather than requiring the optional synthetic feed.

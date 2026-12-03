@@ -7,6 +7,24 @@ services:
   grafana:
     ports: !override ['127.0.0.1:3002:3000']
   dagster-web:
+    environment:
+      FEED_MODE: synthetic
     ports: !override ['127.0.0.1:3003:3000']
   jobmanager:
     ports: !override ['127.0.0.1:8082:8081']
+
+  collector:
+    environment:
+      FEED_MODE: synthetic
+  monitor:
+    environment:
+      FEED_MODE: synthetic
+  dagster-daemon:
+    environment:
+      FEED_MODE: synthetic
+  sinks:
+    environment:
+      FEED_MODE: synthetic
+  alerts:
+    environment:
+      FEED_MODE: synthetic

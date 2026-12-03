@@ -15,3 +15,7 @@ secrets/
 tmp/
 output/*.zip
 
+# Generated academic deliverables remain local.
+output/
+scripts/build_report.py
+scripts/build_presentation.py

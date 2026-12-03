@@ -4,7 +4,7 @@
 
 | Requirement | Tool | Responsibility |
 | --- | --- | --- |
-| Collection | WebSocket | Receive live equity trade/quote updates |
+| Collection | WebSocket | Receive live equity trades; quotes are supported by test fixtures |
 | Collection / transport | Redpanda | Durable event buffering and replayable topics |
 | Orchestration | Dagster | Submit/check jobs; imports; scheduled quality checks; reports; replay |
 | Relational storage | QuestDB | SQL time-series history for events, indicators, alerts and operational samples |
@@ -17,7 +17,7 @@ QuestDB is a specialized SQL time-series database. Redis Streams is an event log
 ## Live flow
 
 ```text
-Equity provider / synthetic WebSocket server
+Finnhub WebSocket (synthetic server in testing profile only)
   -> Python collector
   -> Redpanda market.live.raw
   -> Flink SQL
@@ -39,13 +39,13 @@ Raw invalid payloads are preserved with an error reason in a quarantine topic; v
 
 ## Enhanced behavior
 
-- One-minute trade OHLC, traded quantity, and price changes; configurable moving-average periods.
+- One-minute trade OHLC, traded quantity, price changes, and a fixed five-minute hopping average.
 - Quote bid/ask spread analysis, separate from trade analytics.
 - Price movement, unusual trade-volume, and spread alerts with severity and rule versions.
 - Required-field checks, stable IDs, stale-feed checks, bounded deduplication and explicit late-data handling.
 - Redis alert consumer records handling status; this means pipeline processing, not human acknowledgment or external notification.
-- Dagster daily summaries store movements, alerts, quality counts and processing performance in QuestDB for Grafana.
-- Measure throughput, rejected events, duplicates, late events, ingestion delay, processing delay, service heartbeats and replay performance. A missing heartbeat is shown as unknown/down, not healthy.
+- Dagster daily summaries store observed movements, volume, VWAP, alert/quality counts and rankings in QuestDB.
+- Monitor throughput, quality events, ingestion/processing delay, service heartbeats, broker backlog and replay performance. A missing heartbeat is shown as unknown/down, not healthy.
 
 ## Replay flow
 

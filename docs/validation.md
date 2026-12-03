@@ -1,68 +1,50 @@
-# Validation results — 21 October 2026
+# Validation
 
-The main project uses real Finnhub stock trades with all seven required technologies. Synthetic incident fixtures and historical benchmarks are testing evidence only. The live correction replaces candle window joins with one ordered aggregation and checks sparse multi-symbol windows. See artifacts/live-validation.json for real-data cross-checks.
+## Current verification
 
-## Acceptance evidence
+Verified on **3 December 2026** against the local Docker Compose stack.
 
-| Check | Result | Evidence |
+| Check | Recorded result | Evidence |
 | --- | --- | --- |
-| Linux unit/component suite | 24 passed, zero failures, zero skips | artifacts/final-tests.xml |
-| Deterministic streaming incident | Passed on main and fresh-volume stacks | artifacts/integration.json; artifacts/clean-integration.json |
-| Grafana data-source queries | All 21 panel targets passed | artifacts/dashboard-check.json |
-| Historical replay | Completed at 10x and 100x; closed live candles unchanged | artifacts/benchmark.json |
-| Dagster jobs | Import, quality, daily summary and replay completed; fresh-start watchdog automatically submitted Flink | Execution history in Dagster; artifacts/clean-start.json |
-| QuestDB/Redis recovery | Records retained; pending alert survived, was processed and acknowledged; feed session preserved | artifacts/recovery.json |
-| Flink task recovery | Restored checkpoint 38 in the same job and resumed writes | artifacts/flink-recovery.json |
-| Clean startup | Separate fresh-volume stack started and passed the incident fixture; temporary resources removed | artifacts/clean-start.json |
-| Runtime snapshot | 14 running services; one active live Flink job; fresh market events | artifacts/final-snapshot.json |
+| Unit and component tests | 27 passed | [JUnit results](../artifacts/final-tests.xml) |
+| Flink incident fixture | Exact OHLC/volume, duplicates, sparse stocks, invalid quotes, late events, and alert persistence passed | [Incident result](../artifacts/integration.json) |
+| Weighted and relative-volume analytics | VWAP 107.5; expected ratio 5; warm-up, zero quantities, stock isolation, and rolling-window checks passed | [Enhanced analytics](../artifacts/enhancements.json) |
+| Grafana datasource queries | 38 targets passed across seven dashboards | [Query results](../artifacts/dashboard-check.json) |
+| Controlled sink recovery | All 50 labeled replay records persisted; 3.62 s drain after restart, 15.58 s total including a 10 s pause | [Recovery demo](../artifacts/recovery-demo.json) |
+| Runtime snapshot | 13 active services and one live Flink job; recorded live trade age 109 ms | [Runtime snapshot](../artifacts/final-snapshot.json) |
 
-The incident fixture proves open=100, high=104, low=99, close=102, volume=40000 and change=2% for four known trades. It also tests a duplicate, a wide-spread quote, a crossed quote, a late event, and repeated alert delivery.
+Live VWAP and relative volume were observed for all five configured stocks. Browser checks covered connection state, comparison and daily rankings, weighted indicators, and an actual alert link opening the correct stock, session, and event-time interval. Screenshots are retained in [artifacts/screenshots](../artifacts/screenshots).
 
-## Measured replay experiments
+These results describe the recorded checks; they are not a guarantee of future feed availability or production capacity. Sample quotes validate spread detection separately from live Finnhub trades.
 
-| Requested scheduling speed | Events | Replay + drain | Achieved throughput | Median delay | p95 delay |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 10x | 360 | 19.96 s | 18.03 events/s | 93 ms | 138 ms |
-| 100x | 360 | 5.82 s | 61.84 events/s | 1378.5 ms | 2756 ms |
-
-Each run produced 15 candles, 35 five-minute hopping averages and three processed alerts. The fixture spans approximately three market minutes at two historical events per second. Replay + drain excludes SQL job planning/submission and includes publication plus waiting for all expected outputs to reach storage. Delay is replay publication to QuestDB persistence. This small local experiment is not a production-capacity claim.
-
-Host: approximately 32 GiB RAM, 16 logical processors. Docker Linux engine: approximately 15.4 GiB memory available. Resource samples and table counts are recorded with the final snapshot; counts continue increasing while the demo runs.
-
-## Reproduce
+## Run the checks
 
 ```powershell
 ./scripts/start.ps1
 ./scripts/verify.ps1
+python scripts/recovery_demo.py
 ```
 
-The verification script runs all 24 tests inside the application image, using Redis database 1 for isolated test keys. Production alert state uses database 0. It then runs the actual Flink incident fixture and all Grafana queries. Clearly named test records are retained in QuestDB; freshness checks monitor only configured instruments and the active feed mode.
+The standard verifier runs tests inside the application container. It uses Redis database 1 for test keys; application alerts use database 0. Named test records and isolated replay topics remain available for inspection in QuestDB and Redpanda.
 
-Optional deeper checks, from a host Python environment with requests:
+The two streaming fixtures are separate from the live feed. They close their test windows with a filtered watermark marker, verify stored outputs, and cancel only their own replay jobs. They do not generate live exchange activity.
 
-```powershell
-python scripts/recovery.py
-python scripts/flink_recovery.py
-./scripts/clean_verify.ps1
-python scripts/collect_evidence.py
-```
+## Earlier measurements
 
-`requirements.lock` captures the verified Linux dependency versions. Container versions and the Flink Kafka connector are pinned in the Dockerfiles and Compose configuration.
+The following checks were recorded in October 2026, before the December feature additions. They are retained as historical evidence rather than presented as reruns of the current version.
 
-## Remaining external step
+| Check | Recorded result | Evidence |
+| --- | --- | --- |
+| Fresh-volume startup | Automatic Dagster submission and original incident fixture passed | [Clean startup](../artifacts/clean-start.json) |
+| Database and alert-consumer restart | QuestDB records and a pending Redis alert survived restart; the alert was processed afterward | [Recovery](../artifacts/recovery.json) |
+| Flink task restart | Checkpoint 38 restored within the same job | [Checkpoint recovery](../artifacts/flink-recovery.json) |
+| Live trade/candle cross-check | 185 real trades and 57 candles checked across five stocks | [Live validation](../artifacts/live-validation.json) |
 
-Provide a user-owned Finnhub key in the ignored .env file and verify exchange/subscription entitlements before presenting real stock reception. Synthetic data must continue to be described as simulated. See provider-setup.md.
+The historical replay benchmark used 360 explicitly synthetic events. Each run produced 15 candles, 35 hopping averages, and three alerts.
 
-## Live revision acceptance
+| Requested speed | Replay and drain | Achieved events per second | Median delay | p95 delay |
+| --- | ---: | ---: | ---: | ---: |
+| 10x | 19.96 s | 18.03 | 93 ms | 138 ms |
+| 100x | 5.82 s | 61.84 | 1378.5 ms | 2756 ms |
 
-The single-aggregate candle implementation passed the sparse, out-of-order multi-symbol regression and the full incident fixture. Real Finnhub candles were independently compared with normalized source trades, requiring every finalized stored trade window to have a candle. All five configured symbols passed; the dated counts are in artifacts/live-validation.json.
-
-A separate replay of 57 previously received NVDA/GOOGL trades completed at requested 100x speed, producing eight candles and seventeen averages, with zero triggered alerts (not a failure). Its run is real-demo-20261021; actual replay/drain took about 5.28 seconds, excluding SQL submission. This is historical real data, not live reception.
-
-## December 3 enhancements
-
-All eight additions are implemented with the assigned tools. The final suite passed 27 unit/component tests, the existing incident fixture, the VWAP/relative-volume fixture, and 38 Grafana SQL targets across seven dashboards. Tests cover unequal-weight VWAP (107.5), zero quantities, baseline warm-up, symbol isolation, and a five-prior-window rolling baseline (40 with ratio 1.75). One expected relative-volume alert was persisted through Redis in the fixture.
-
-Live indicators contain non-null VWAP and relative volume for all five configured stocks. A real NVDA relative-volume alert was observed. Browser acceptance checked the actual alert link, mode/run selection, event-time bounds, selected alert rows and price/volume context. Link timestamps are strings with the string display unit so Grafana cannot abbreviate them in URLs.
-
-The controlled sink-recovery demonstration paused sinks for ten seconds, queued 50 labeled replay records, restarted sinks and persisted all 50. Latest measured drain time was 3.62 seconds; total execution including pause was 15.58 seconds. No live collection service was stopped for this test and no records were presented as real stock trades. Artifacts: enhancements.json and recovery-demo.json.
+See [benchmark.json](../artifacts/benchmark.json). Replay/drain excludes SQL submission. Delay is publication to persistence. The recorded host had approximately 32 GiB RAM and 16 logical processors, with approximately 15.4 GiB available to Docker. Requested speed is not a guaranteed throughput multiplier.

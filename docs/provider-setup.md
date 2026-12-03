@@ -1,28 +1,33 @@
-# Real stock data: Finnhub adapter
+# Finnhub configuration
 
-The code supports Finnhub equity trades over WebSocket. Finnhub is the project default. The synthetic feed is an opt-in testing profile only.
+The live collector subscribes to stock trade updates over Finnhub WebSocket. Each installation needs its own API key and suitable exchange/symbol entitlements.
 
-1. Obtain your own Finnhub API key and check your account's stock-exchange permissions, symbol/subscription limits and real-time versus delayed entitlements.
-2. Put the key in the ignored `.env` file:
+## Configuration
+
+Create `.env` from `.env.example` and configure:
 
 ```dotenv
 FEED_MODE=finnhub
 FINNHUB_API_KEY=your-own-key
-SYMBOLS=AAPL,MSFT,NVDA
+SYMBOLS=AAPL,MSFT,NVDA,AMZN,GOOGL
 ```
 
-3. Restart only the collector with updated configuration:
+Keep the key local. Do not include `.env` in Git, screenshots, or shared archives. Coverage and real-time or delayed access depend on the provider account.
+
+After changing the key or symbol list, recreate the application services so the collector, quality jobs, and monitoring use consistent configuration:
 
 ```powershell
-docker compose up -d --force-recreate collector
+./scripts/start.ps1 -SkipBuild
 ```
 
-4. In Grafana choose mode `live`. Confirm events actually arrive, record their timestamps, and document the entitlement used in your presentation.
+Open the Market dashboard. Its connection indicator is global to the socket; the last-trade age is specific to the selected stock. A connected socket can legitimately wait without trades. Verify actual event timestamps before describing the feed in a demonstration.
 
-The adapter subscribes with `{"type":"subscribe","symbol":"AAPL"}` and normalizes `trade` messages (`s`, `p`, `t`, `v`). Non-trade heartbeat messages are ignored. Provider subscription errors are quarantined, and reconnect uses bounded exponential backoff. No token is logged or stored in source control.
+## Adapter behavior
 
-This adapter assumes configured US equity symbols use USD. It intentionally does not accept arbitrary forex/crypto subscriptions under that assumption. Finnhub trade messages provide no bid/ask quote data here; spread alerts are demonstrated with the synthetic quote stream. A real quote provider would need its own adapter and entitlement.
+The adapter sends a subscription for each configured symbol and normalizes trade fields `s` (symbol), `p` (price), `t` (epoch milliseconds), and `v` (quantity). Non-trade messages do not create trades. Subscription errors trigger a reconnect with bounded backoff; error logs omit connection URLs and tokens.
 
-Live Finnhub reception was verified locally for all five configured stocks. Each classmate must supply their own private key. See artifacts/live-validation.json; provider entitlement and trade frequency are not guaranteed.
+Symbols are restricted to US equity ticker syntax and the adapter assigns USD. Forex and crypto subscriptions are not supported by this contract. Bid/ask data is unavailable from this trade adapter; spread alerts are validated separately with test quotes.
 
-Official protocol reference: https://finnhub.io/docs/api/websocket-trades
+The payload has no unique exchange trade ID. The deterministic fallback includes the trade fields and conditions; identical legitimate trades can therefore collide. This limitation is documented rather than treated as complete exchange coverage.
+
+Protocol reference: [Finnhub WebSocket trades](https://finnhub.io/docs/api/websocket-trades).

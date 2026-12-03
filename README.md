@@ -1,66 +1,136 @@
 # Real-time stock market surveillance
 
-**Titre : Pipeline Big Data de surveillance boursière en temps réel : détection d’anomalies, alertes et rejeu historique**
+A streaming data pipeline for collecting stock trades, calculating market indicators, and investigating alerts. Built for the UIR Big Data module, Group 19.
 
-University project using every assigned technology: WebSocket, Redpanda, Dagster, QuestDB, Redis Streams, Flink SQL, and Grafana.
+The application receives real Finnhub trades for **AAPL, MSFT, NVDA, AMZN, and GOOGL**. Synthetic events are reserved for tests. Grafana is the frontend; Dagster manages operational jobs.
 
-## Current status
+![Market dashboard](artifacts/screenshots/market-enhanced.jpg)
 
-The main project receives real US stock trades from Finnhub over WebSocket. Live mode is the default; the simulator is only an opt-in testing service. The main Grafana dashboard shows real data across collector sessions. Feed access was verified locally; each classmate needs their own API key.
+## Architecture
 
-Candles use a single Flink SQL window aggregation, including sparse one-trade windows and event-time ordering. No quotes or prices are invented. Finnhub trades support price and volume analytics; bid/ask spread alerts are tested with fixtures and are unavailable from this trade-only feed.
+```text
+Finnhub WebSocket → collector → Redpanda → Flink SQL
+                                            │
+                            Redpanda result topics
+                              ├─ history sink → QuestDB → Grafana
+                              └─ Redis Streams → alert consumer → QuestDB
 
-## User interfaces
+Dagster → streaming supervision, quality checks, daily summaries, replay
+```
 
-Grafana is the frontend. Open http://localhost:3000/d/market-overview for live prices, candles and volume. Dagster at http://localhost:3001 manages operations. Flink is at http://localhost:8081 and QuestDB at http://localhost:9000.
+| Component | Technology | Responsibility |
+| --- | --- | --- |
+| Collection | WebSocket + Redpanda | Receive trades and buffer events |
+| Orchestration | Dagster | Coordinate and supervise jobs |
+| Relational storage | QuestDB | Retain trades, indicators, alerts, and metrics |
+| NoSQL storage | Redis Streams | Distribute alerts with consumer acknowledgments |
+| Processing | Flink SQL | Validate, deduplicate, aggregate, and detect anomalies |
+| Visualization | Grafana | Explore prices, alerts, comparisons, and pipeline health |
 
-## Live configuration
+Python connects the services. Docker Compose runs the local stack.
 
-Copy `.env.example` to `.env`, put your private Finnhub key in `FINNHUB_API_KEY`, and leave `FEED_MODE=finnhub`. Never commit `.env`. Provider market coverage, delay and trade frequency depend on account access and market activity. The last-trade table makes quiet periods visible.
+## Features
 
-## Project documents
+- One-minute OHLC candles, traded volume, and price changes.
+- Five-minute arithmetic trade-price averages and quantity-weighted prices (VWAP).
+- Fixed price/volume alerts and relative-volume alerts using recent observed activity.
+- Live connection status and per-stock last-trade age.
+- Stock comparison, daily rankings, and alert investigation links.
+- Replay of recorded real trades, separate from the live stream.
+- Broker backlog, throughput, processing delay, and recovery measurements.
 
-- [Implementation checklist](TODO.md)
-- [Architecture and tool responsibilities](docs/architecture.md)
-- [Event contracts](docs/data-contracts.md)
-- [Decisions and environment](docs/decisions.md)
-- [Start, stop, replay and troubleshoot](docs/runbook.md)
-- [Real stock-provider setup](docs/provider-setup.md)
-- [Presentation demo sequence](docs/demo.md)
+## Run locally
 
-## Get the project
+### Requirements
 
-Clone this repository with Git, then enter the project folder:
+- Docker Desktop with Linux containers and Docker Compose.
+- PowerShell for the supplied startup and verification scripts.
+- A Finnhub API key with access to the selected stock symbols.
+- At least 10 GB of memory available to Docker is recommended.
+
+### Setup
 
 ```powershell
 git clone https://github.com/cleora88/market-surveillance.git
 cd market-surveillance
+Copy-Item .env.example .env
 ```
 
-The [UIR project report](output/pdf/UIR_Market_Surveillance_Report.pdf) is included.
-
-## Quick start (PowerShell)
+Edit `.env` and set `FINNHUB_API_KEY` to your own key. Keep `FEED_MODE=finnhub` for live data. `.env` is excluded from Git.
 
 ```powershell
 ./scripts/start.ps1
 ```
 
-Grafana: http://localhost:3000 (admin / password in .env). Dagster: http://localhost:3001. Flink: http://localhost:8081. The live project needs your own Finnhub API key. Allow the first downloads/build to finish and wait one minute for final candles. Run `./scripts/verify.ps1` for automated validation.
+The first build downloads the pinned images and Python dependencies. Dagster automatically submits the live Flink job. Candles appear after their event-time windows close; quiet periods may take longer.
 
-## Reference documentation
+| Interface | Local address |
+| --- | --- |
+| Market dashboard | [localhost:3000/d/market-overview](http://localhost:3000/d/market-overview) |
+| Stock comparison | [localhost:3000/d/market-comparison](http://localhost:3000/d/market-comparison) |
+| Daily summary | [localhost:3000/d/market-summary](http://localhost:3000/d/market-summary) |
+| Dagster | [localhost:3001](http://localhost:3001) |
+| Flink | [localhost:8081](http://localhost:8081) |
+| QuestDB | [localhost:9000](http://localhost:9000) |
 
-- Redpanda/Flink integration: https://www.redpanda.com/blog/stream-processing-apache-flink-etl
-- QuestDB/Grafana integration: https://questdb.com/docs/integrations/visualization/grafana/
-- Redis Streams: https://redis.io/docs/latest/develop/data-types/streams/
-- Dagster: https://docs.dagster.io/
+Grafana uses username `admin` and the password in `GRAFANA_ADMIN_PASSWORD`. Configure it before the first startup. Host ports bind to loopback; these addresses are not public sharing links.
 
-Docker builds use requirements.lock, captured from the verified Linux image. requirements.txt is the smaller direct-dependency list for development.
+### Stop and restart
 
+```powershell
+./scripts/stop.ps1
+./scripts/start.ps1 -SkipBuild
+```
 
-## Testing only
+Stopping preserves the named volumes and stored data. Run the normal startup without `-SkipBuild` after source or dependency changes.
 
-Run `./scripts/start.ps1 -SyntheticTest` to opt into the simulator. The normal startup never launches it. Deterministic incidents and replay benchmarks use explicitly labeled fixtures. See [live demo](docs/demo.md) and [validation](docs/validation.md).
+## Verification
 
-## Additional surveillance features
+```powershell
+./scripts/verify.ps1
+```
 
-The live dashboard includes socket state and per-stock last-trade age, one-minute VWAP and relative volume. Compare stocks at /d/market-comparison; daily rankings at /d/market-summary; investigate an alert by clicking its ID. Pipeline includes raw ingress, persistence delay, backlog and recovery-demo evidence. Run `python scripts/recovery_demo.py` on the host for the controlled sink recovery demo. See docs/architecture.md and docs/runbook.md for exact definitions and limitations.
+Verification runs unit/component tests, two isolated Flink incident fixtures, and the Grafana datasource queries. Test records remain explicitly labeled. The [validation report](docs/validation.md) separates current results from earlier benchmark and recovery measurements.
+
+The controlled sink recovery demonstration uses only the Python standard library on the host:
+
+```powershell
+python scripts/recovery_demo.py
+```
+
+It pauses the sink, queues 50 labeled replay records, restarts the sink, and checks that every record reaches storage. Live collection continues.
+
+For a synthetic test feed, use `./scripts/start.ps1 -SyntheticTest`. The main dashboards remain dedicated to live data; isolated replay fixtures are inspected through the Replay dashboard or SQL.
+
+## Data coverage
+
+The dashboard analyzes trades received from Finnhub, not all exchange activity. Access, delay, and frequency depend on provider entitlements and market activity. Bid–ask spread detection is validated with test quotes because this adapter receives trades only. Comparisons and daily rankings describe observed data; current-day summaries are provisional.
+
+This is a single-machine analytics project. It uses at-least-once transport and idempotent persistence, not a transaction spanning all services. See [known limitations](docs/known-issues.md).
+
+## Documentation
+
+- [Architecture and indicator definitions](docs/architecture.md)
+- [Data contracts](docs/data-contracts.md)
+- [Database structure](docs/database.md)
+- [Setup, operations, and troubleshooting](docs/runbook.md)
+- [Finnhub configuration](docs/provider-setup.md)
+- [Demonstration guide](docs/demo.md)
+- [Validation results](docs/validation.md)
+- [Design decisions](docs/decisions.md)
+- [Project status](docs/progress.md)
+
+## Repository layout
+
+```text
+market/      Collection, storage, Flink SQL, monitoring, and Dagster jobs
+infra/       Container configuration and provisioned Grafana dashboards
+sql/         Exported Flink SQL templates
+scripts/     Startup, verification, replay, and recovery utilities
+tests/       Automated unit and service checks
+fixtures/    Reproducible synthetic test data
+docs/        Technical documentation
+artifacts/   Selected verification results and screenshots
+```
+
+Container builds use `requirements.lock`. `requirements.txt` records the direct dependencies. Generated reports, local environments, credentials, and raw logs are excluded from the repository.

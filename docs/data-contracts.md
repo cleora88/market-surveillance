@@ -1,35 +1,41 @@
-# Planned data contracts
+# Data contracts
 
-All timestamps use UTC; dashboards may display Africa/Casablanca. All records include schema_version, mode (live/synthetic/replay), run_id, source, and instrument. Live/synthetic run IDs identify collection sessions; replay run IDs identify independent experiments.
+Timestamps use UTC. Grafana can display them in Africa/Casablanca. Market, indicator, alert, and quality records preserve `instrument`, `source`, `mode`, and `run_id`. Collector runs identify connection sessions; replay runs identify isolated experiments.
 
-## Normalized market event
+## Normalized market events
 
-| Field | Meaning |
+| Field | Definition |
 | --- | --- |
-| event_id | Stable provider event identifier or documented deterministic fallback |
-| event_type | trade or quote |
-| event_ms | Provider market timestamp as UTC epoch milliseconds |
-| ingested_ms | Collector reception timestamp as UTC epoch milliseconds |
-| published_ms | Current publication timestamp, including replay publication, in epoch milliseconds |
-| instrument | Provider-qualified instrument identifier |
-| price, quantity | Trade price and quantity; null for quote events |
-| bid, ask | Quote prices; null where unavailable |
-| currency | Explicit currency; never inferred from the symbol alone |
-| source, mode, run_id | Provenance and isolation |
-| schema_version | Contract version, initially 1 |
-| feed_delay | synthetic, unknown or provider entitlement dependent |
+| `event_id` | Deterministic identity for provider or fixture data |
+| `event_type` | `trade` or `quote` |
+| `event_ms` | Provider event time in epoch milliseconds |
+| `ingested_ms` | Local collector reception time |
+| `published_ms` | Publication time, refreshed during replay |
+| `price`, `quantity` | Trade values; null for quotes |
+| `bid`, `ask` | Quote values; null when unavailable |
+| `instrument`, `currency` | Stock symbol and explicit currency; Finnhub adapter uses USD |
+| `source`, `mode`, `run_id` | Provenance; mode is `live`, `synthetic`, or `replay` |
+| `schema_version` | Envelope version, currently 1 |
+| `feed_delay` | Delay/fixture provenance; no assumed exchange latency guarantee |
 
-Flink derives an event_time TIMESTAMP_LTZ(3) and a five-second watermark from event_ms. QuestDB adds its designated ts from event_ms and a sink-side persisted_ms for processing-delay measurement.
+The validator rejects unsupported types, invalid envelopes, nonfinite numbers, negative quantities, nonpositive prices, and timestamps outside the supported range. Quotes never contribute traded volume. Crossed quotes and events behind the watermark are routed to quality output.
 
-Reject invalid timestamps, unsupported event types, negative quantities and nonpositive prices. Crossing bid/ask values produce a quality event according to a documented rule. Missing optional data stays null. Monetary precision and SQL types must be chosen explicitly during implementation.
+QuestDB derives designated `ts` from event time and adds `persisted_ms`. Replay retains event time but refreshes publication time so historical age is not mistaken for replay processing latency.
 
-## Derived records
+## Indicators
 
-- Indicator: record_id, instrument, window_start/end, OHLC, trade_volume, trade_count, moving_average, change_pct, processed_at, provenance fields. Window boundaries and moving-average basis must be documented and fixture-tested.
-- Alert: alert_id, rule_id/version, instrument, event/window time, severity, observed_value, threshold, reference_value, created_at, provenance fields.
-- Alert lifecycle: alert_id, status (created/processed/failed), attempt, status_time, error category, provenance fields. Persist events so status history is retained.
-- Quality: event_id, reason, observed_at, original event timestamp where valid, provenance fields. Quarantine retains the raw envelope separately.
-- Operational sample: service, metric, value, unit, sampled_at, mode/run_id when relevant. Use bounded metric dimensions.
-- Daily summary: market_date, timezone, instrument, movement, alert counts, quality counts, throughput/latency statistics, generated_at, provenance fields.
+`record_id` identifies a window, source, stock, mode, and run. `window_ms` and `end_ms` bound the window; `ts` uses its end. `indicator_type` is `ohlc` or `sma5`.
 
-No model prediction or financial advice is generated. Thresholds are demonstration configuration, not trading recommendations.
+Fields include `open_price`, `high`, `low`, `close_price`, `volume`, `trade_count`, `average_price`, `change_pct`, `processed_ms`, and nullable `vwap`. One-minute rows additionally contain `volume_baseline`, `relative_volume`, and `baseline_count`. Definitions and warm-up rules are in [architecture.md](architecture.md).
+
+## Alerts and quality
+
+Alerts carry `alert_id`, rule ID, severity, event time, observed value, threshold, reference value, creation time, and provenance. QuestDB stores `created` and `processed` status rows. Processed means persisted by the pipeline, not reviewed by a person. Relative-volume alerts use the ratio as the observed value and mean prior quantity as the reference value.
+
+Quality rows carry event identity, reason, observed time, event time, and provenance. Quarantine separately retains malformed raw envelopes. Operational samples store numeric measurements with service, metric, unit, mode, and run dimensions.
+
+## Daily summaries
+
+Rows identify a Casablanca calendar date, mode, and stock. They contain observed open/close, percentage movement, quantity, VWAP, trade count, alert count, quality count, generation time, and volume/movement ranks. They combine collector sessions within that date. Rankings are not official exchange-wide statistics.
+
+The authoritative column definitions and migrations are in `market/storage.py`.

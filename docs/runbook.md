@@ -14,7 +14,7 @@ docker compose ps
 docker compose logs --tail 60 dagster-daemon collector sinks alerts
 ```
 
-First startup downloads substantial images and Python dependencies. The Dagster watchdog starts the Flink live job. Windows produce final results after their event-time watermark passes, so wait at least one full minute plus five seconds for candles.
+First startup downloads substantial images and Python dependencies. The Dagster watchdog starts the Flink live job. Windows produce final results after their event-time watermark passes, so allow a full minute window and subsequent event-time progress for candles. A quiet feed can wait longer.
 
 Interfaces:
 
@@ -34,7 +34,7 @@ Grafana default demo password is `market-demo-change-me`. Editing .env after fir
 docker compose exec -T sinks python -m market quality
 ```
 
-The integration fixture asserts exact OHLC, quantity aggregation, deduplication, all three alert rules, invalid quote routing, late-event handling, and idempotent alert persistence. It creates isolated test topics and cancels only its own Flink job.
+The integration fixture asserts exact OHLC, quantity aggregation, deduplication, the original price/volume/spread rules, plus a separate VWAP and relative-volume fixture, invalid quote routing, late-event handling, and idempotent alert persistence. It creates isolated test topics and cancels only its own Flink job.
 
 ## Historical import and replay
 
@@ -101,7 +101,7 @@ An ordinary `docker compose down` retains volumes. `docker compose down --volume
 - Docker API unavailable: start Docker Desktop and enable its Linux engine.
 - Port conflict: inspect the listener; change the project's host mapping instead of stopping unrelated applications.
 - No indicators: check Flink job status, Dagster sensor evaluations, and whether events advance the watermark.
-- No alerts: synthetic incidents occur periodically; check Redis pending entries and alert consumer logs.
+- No alerts: real market activity may not cross a configured threshold. Check rule values, baseline warm-up, pending Redis entries, and alert consumer logs. Synthetic fixtures provide reproducible alert cases.
 - Flink SQL error: inspect SQL gateway logs and job exceptions before resubmitting. Generated SQL is in `sql/`.
 - Database rejects a record: inspect sink logs and schema; broker offsets remain uncommitted for retry. Invalid provider payloads go to quarantine.
 - Replay shows no data: set Grafana time range to the original event interval and select the replay run.
@@ -124,3 +124,7 @@ Click an alert ID in Alerts or Replay to open Incident Investigation. The linked
 Run `python scripts/recovery_demo.py` from the host project directory. It stops only sinks, queues 50 labeled replay records, waits ten seconds, restarts sinks in a finally block and verifies every record is stored. The Pipeline recovery evidence table shows the measured drain. This is broker/sink recovery, not a claim about exchange traffic or checkpoint recovery. Existing flink_recovery.py separately tests Flink checkpoints.
 
 `./scripts/verify.ps1` now includes the VWAP and relative-volume fixture. Set RELATIVE_VOLUME_THRESHOLD in .env to change the ratio threshold and resubmit Flink deliberately; merely refreshing Grafana cannot alter SQL job configuration.
+
+## Source archive
+
+Run `python scripts/package_project.py` to package tracked source and selected verification evidence. Credentials, local environments, raw logs, and generated reports are excluded. Use `--include-deliverables` only when local academic documents should be included in a private handoff.

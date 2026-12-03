@@ -24,7 +24,7 @@ def inside(code):
 def main():
     before=inside("import json; from market.common import query,redis_client; "
                   "print(json.dumps({'n':query(\"SELECT count() AS n FROM market_events\")[0]['n'],"
-                  "'feed_run':redis_client().hget('health:feed','run_id')}))")
+                  "'feed_run':redis_client().hget('health:collector','run_id')}))")
     assert before['n']>0
     run='recovery-'+uuid.uuid4().hex[:10]
     compose('stop','alerts')
@@ -68,13 +68,13 @@ def main():
         time.sleep(3)
     assert recovered,'Pending alert was not recovered and persisted'
     current_feed=inside("import json; from market.common import redis_client; "
-                       "print(json.dumps({'run':redis_client().hget('health:feed','run_id')}))")
-    assert before['feed_run'] and current_feed['run']==before['feed_run'],'Telemetry outage restarted the market feed'
+                       "print(json.dumps({'run':redis_client().hget('health:collector','run_id')}))")
+    assert before['feed_run'] and current_feed['run']==before['feed_run'],'Collector session changed during storage recovery'
     pending=compose('exec','-T','redis','redis-cli','XPENDING','alerts:live','persist').strip()
     result={'status':'passed','scope':'QuestDB/Redis/alert-consumer ordinary restart',
             'before_records':before['n'],'after_records':after['n'],
             'pending_survived_restart':after['pending'],'recovered_alert_id':run,
-            'feed_run_preserved':current_feed['run']==before['feed_run'],
+            'collector_run_preserved':current_feed['run']==before['feed_run'],
             'pending_output':pending}
     (ROOT/'artifacts').mkdir(exist_ok=True)
     (ROOT/'artifacts/recovery.json').write_text(json.dumps(result,indent=2))

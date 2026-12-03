@@ -1,14 +1,18 @@
-# Live demonstration
+# Demonstration guide
 
-1. Start Docker Desktop. Put your own Finnhub key in the ignored `.env` and run `./scripts/start.ps1`.
-2. Open http://localhost:3000/d/market-overview. Main panels query real live trades only. Select AAPL, MSFT, NVDA, AMZN or GOOGL.
-3. Use Last 1 hour if activity is sparse. Check the last stored trade timestamp; empty minutes mean no observed trades, not zero prices.
-4. Explain latest trade, one-minute OHLC, traded quantity, five-minute arithmetic mean and close/open change.
-5. Open Pipeline: heartbeats, Flink activity, throughput, backlog and pending alerts. Infrastructure charts apply to the whole pipeline.
-6. Open Alerts. A real incident is not guaranteed during a short demo; never call a fixture a real alert. Bid/ask spread alerts are unavailable from this trade-only provider adapter.
-7. Open Flink and inspect the live SQL graph/checkpoints, then Dagster schedules and jobs.
-8. Show today's provisional daily summary (explicit date), or a completed prior day. Summary rows combine collector sessions.
-9. Optional: replay stored Finnhub events through Dagster (source_mode defaults to live; never switch it to synthetic for the presentation) with explicit dates and symbols. Label this historical real-data replay, not live reception.
-10. Explain that synthetic incidents, sparse-window regression and benchmark data are testing evidence only.
+## Preparation
 
-Never show `.env`, provider tokens, or Docker configuration containing credentials during the presentation.
+Start Docker Desktop, configure a private Finnhub key in `.env`, and run `./scripts/start.ps1`. Verify the Market connection status and the live Flink job. Keep credentials and environment dumps out of the presentation.
+
+## Walkthrough
+
+1. **Market:** select a stock and time range. Explain the connection state and last-trade age, then read a finalized one-minute candle, volume, price change, five-minute average, and VWAP.
+2. **Compare:** show all five stocks. The table compares first observed open with last observed close and sums received volume over completed candles in the selected interval.
+3. **Alerts:** inspect a price, fixed-volume, or relative-volume alert. Explain the rule, observed value, threshold, and reference value. Click its alert ID to open the ten-minute incident context.
+4. **Pipeline:** show raw ingress, persistence throughput, delay, consumer backlog, and pending alerts. Infrastructure metrics apply to the whole pipeline rather than one stock.
+5. **Daily summary:** inspect volume and movement ranks, trade counts, VWAP, and alerts for the most recent recorded Casablanca day. A manually generated current-day summary is provisional.
+6. **Flink and Dagster:** show the live SQL job, checkpoints, schedules, and job executions.
+7. **Recovery:** optionally run `python scripts/recovery_demo.py` on the host and show the recorded backlog/drain evidence. The 50 fixture records are labeled replay; live collection continues.
+8. **Replay:** if the live feed is quiet, launch `replay_job` for a stored real-trade interval with `source_mode: live`. Select its run and the original event-time range in Grafana. Identify it as historical replay.
+
+There may be no alert during a short demonstration. Spread alerts use test quotes because the Finnhub adapter receives trades only. Synthetic fixtures and benchmark measurements are validation evidence, not live market observations.
