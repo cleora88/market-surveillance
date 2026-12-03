@@ -114,7 +114,7 @@
       "type": "candlestick",
       "gridPos": {
         "x": 0,
-        "y": 5,
+        "y": 10,
         "w": 16,
         "h": 10
       },
@@ -169,7 +169,7 @@
       "type": "stat",
       "gridPos": {
         "x": 16,
-        "y": 5,
+        "y": 10,
         "w": 8,
         "h": 5
       },
@@ -224,7 +224,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 16,
-        "y": 10,
+        "y": 15,
         "w": 8,
         "h": 5
       },
@@ -276,7 +276,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -328,7 +328,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 15,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -380,7 +380,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 23,
+        "y": 28,
         "w": 24,
         "h": 8
       },
@@ -432,7 +432,7 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 36,
         "w": 24,
         "h": 8
       },
@@ -478,6 +478,249 @@
         }
       ],
       "id": 8
+    },
+    {
+      "title": "Live feed connection",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "Global collector status. Waiting is not a declaration that the market is closed. Telemetry older than 60 seconds is unknown.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "Unknown \u2014 monitor stale",
+                  "color": "gray"
+                },
+                "0": {
+                  "text": "Disconnected",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Receiving trades",
+                  "color": "green"
+                },
+                "2": {
+                  "text": "Connected \u2014 waiting for trades",
+                  "color": "yellow"
+                },
+                "3": {
+                  "text": "Connecting",
+                  "color": "orange"
+                }
+              }
+            }
+          ],
+          "noValue": "Unknown \u2014 no measurement"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,CASE WHEN ts < dateadd('s',-60,now()) THEN -1 ELSE value END AS value FROM operational_samples WHERE service='collector' AND metric='feed_status' ORDER BY ts DESC LIMIT 1",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 9
+    },
+    {
+      "title": "Last observed trade age",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "Time since local receipt of the selected stock trade. Provider event timestamps remain visible in the last-trade table.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          },
+          "noValue": "Unknown \u2014 no measurement"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT now() AS time,CASE WHEN last_received>cast(now() AS LONG)/1000.0 THEN 0 ELSE (cast(now() AS LONG)/1000.0-last_received)/1000.0 END AS seconds FROM (SELECT max(ingested_ms) AS last_received FROM market_events WHERE mode='live' AND instrument IN (${symbol:sqlstring}) AND event_type='trade')",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 10
+    },
+    {
+      "title": "One-minute VWAP",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "SUM(price \u00d7 quantity) / SUM(quantity); null if total quantity is zero.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,vwap FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 11
+    },
+    {
+      "title": "Relative traded volume",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 49,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "Current volume / mean of up to five prior nonempty minutes in this session. At least three prior minutes required. No prior volume means unknown.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,relative_volume FROM indicators WHERE $__timeFilter(ts) AND mode='live' AND instrument IN (${symbol:sqlstring}) AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 12
     }
   ],
   "links": [
@@ -498,6 +741,20 @@
     {
       "title": "Pipeline",
       "url": "/d/market-health",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Compare",
+      "url": "/d/market-comparison",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Daily summary",
+      "url": "/d/market-summary",
       "type": "link",
       "keepTime": true,
       "includeVars": true

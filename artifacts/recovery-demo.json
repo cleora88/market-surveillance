@@ -1,0 +1,14 @@
+{
+  "run_id": "recoverydemo-8c2da3ba82",
+  "topic": "market.replay.recoverydemo-8c2da3ba82.normalized",
+  "records": 50,
+  "source": "recovery-demo",
+  "mode": "replay",
+  "peak_demo_backlog": 50,
+  "status": "passed",
+  "saved": 50,
+  "remaining_demo_backlog": 0,
+  "pause_seconds": 10,
+  "drain_seconds": 3.62,
+  "elapsed_seconds": 15.58
+}

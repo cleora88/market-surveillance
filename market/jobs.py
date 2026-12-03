@@ -65,8 +65,16 @@ def daily_summary(day=''):
     end = start + timedelta(days=1)
     where = f'ts >= {sql_literal(start.isoformat())} AND ts < {sql_literal(end.isoformat())}'
     trades = query(f'''SELECT instrument,mode,first(price) AS open_price,last(price) AS close_price,
+                        sum(quantity) AS volume,sum(price*quantity)/nullif(sum(quantity),0) AS vwap,
                         count() AS trade_count FROM market_events WHERE {where} AND event_type='trade'
                         AND mode <> 'replay' GROUP BY instrument,mode''')
+    rankings = {}
+    for mode in {row['mode'] for row in trades}:
+        group = [row for row in trades if row['mode']==mode]
+        by_volume = sorted(group,key=lambda row:(-row['volume'],row['instrument']))
+        by_move = sorted(group,key=lambda row:(-abs(row['close_price']/row['open_price']-1),row['instrument']))
+        for row in group:
+            rankings[(mode,row['instrument'])]=(by_volume.index(row)+1,by_move.index(row)+1)
     for row in trades:
         selector = f"instrument={sql_literal(row['instrument'])} AND mode={sql_literal(row['mode'])}"
         alerts = query(f"SELECT count() AS n FROM alert_events WHERE {where} AND {selector} AND status='created'")[0]['n']
@@ -75,7 +83,10 @@ def daily_summary(day=''):
                instrument=row['instrument'], mode=row['mode'], run_id='daily', market_date=str(date), timezone=str(zone),
                open_price=row['open_price'], close_price=row['close_price'],
                change_pct=100*(row['close_price']/row['open_price']-1),
-               alert_count=alerts, quality_count=quality, trade_count=row['trade_count'], generated_ms=now_ms()))
+               alert_count=alerts, quality_count=quality, trade_count=row['trade_count'], generated_ms=now_ms(),
+               volume=row['volume'],vwap=row['vwap'],
+               volume_rank=rankings[(row['mode'],row['instrument'])][0],
+               movement_rank=rankings[(row['mode'],row['instrument'])][1]))
     return {'date': str(date), 'summaries': len(trades)}
 
 

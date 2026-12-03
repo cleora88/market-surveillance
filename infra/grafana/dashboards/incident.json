@@ -1,0 +1,370 @@
+{
+  "uid": "market-incident",
+  "title": "Market Surveillance | Incident Investigation",
+  "tags": [
+    "Big Data",
+    "UIR",
+    "Market Surveillance"
+  ],
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "timezone": "Africa/Casablanca",
+  "refresh": "5s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "mode",
+        "label": "Mode",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT DISTINCT mode FROM market_events WHERE mode IN ('live','replay')",
+        "definition": "SELECT DISTINCT mode FROM market_events WHERE mode IN ('live','replay')",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "live",
+          "value": "live"
+        }
+      },
+      {
+        "name": "symbol",
+        "label": "Symbol",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "AAPL",
+          "value": "AAPL"
+        }
+      },
+      {
+        "name": "run",
+        "label": "Run",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "definition": "SELECT run_id FROM market_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) GROUP BY run_id ORDER BY max(published_ms) DESC",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false
+      },
+      {
+        "name": "alert",
+        "type": "textbox",
+        "hide": 2,
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "query": ".*",
+        "sort": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "title": "INCIDENT CONTEXT",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "description": "### Investigate the selected alert\nOpened from an alert ID with a five-minute context on each side. Processed means persisted, not human reviewed. Source mode and run keep replay evidence distinct from live data.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Investigate the selected alert\nOpened from an alert ID with a five-minute context on each side. Processed means persisted, not human reviewed. Source mode and run keep replay evidence distinct from live data."
+      },
+      "id": 1
+    },
+    {
+      "title": "Selected alert",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts,alert_id,instrument,rule_id,severity,observed_value,threshold_value,reference_value,status FROM alert_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND alert_id ~ '${alert:regex}' ORDER BY ts",
+          "rawQuery": true,
+          "format": "table",
+          "editorMode": "code"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Trade prices around incident",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,price FROM market_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND event_type='trade' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "Volume and baseline",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts AS time,volume,volume_baseline FROM indicators WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND indicator_type='ohlc' ORDER BY ts",
+          "rawQuery": true,
+          "format": "time_series",
+          "editorMode": "code"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "title": "Trade evidence",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT ts,event_id,price,quantity,source FROM market_events WHERE $__timeFilter(ts) AND mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' AND event_type='trade' ORDER BY ts",
+          "rawQuery": true,
+          "format": "table",
+          "editorMode": "code"
+        }
+      ],
+      "id": 5
+    }
+  ],
+  "links": [
+    {
+      "title": "Market",
+      "url": "/d/market-overview",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Alerts",
+      "url": "/d/market-alerts",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Pipeline",
+      "url": "/d/market-health",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Compare",
+      "url": "/d/market-comparison",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Daily summary",
+      "url": "/d/market-summary",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Replay",
+      "url": "/d/market-replay?var-mode=replay",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": false
+    }
+  ]
+}

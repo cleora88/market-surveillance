@@ -60,3 +60,7 @@ Docker builds use requirements.lock, captured from the verified Linux image. req
 ## Testing only
 
 Run `./scripts/start.ps1 -SyntheticTest` to opt into the simulator. The normal startup never launches it. Deterministic incidents and replay benchmarks use explicitly labeled fixtures. See [live demo](docs/demo.md) and [validation](docs/validation.md).
+
+## Additional surveillance features
+
+The live dashboard includes socket state and per-stock last-trade age, one-minute VWAP and relative volume. Compare stocks at /d/market-comparison; daily rankings at /d/market-summary; investigate an alert by clicking its ID. Pipeline includes raw ingress, persistence delay, backlog and recovery-demo evidence. Run `python scripts/recovery_demo.py` on the host for the controlled sink recovery demo. See docs/architecture.md and docs/runbook.md for exact definitions and limitations.

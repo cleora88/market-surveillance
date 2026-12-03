@@ -1,0 +1,210 @@
+{
+  "uid": "market-summary",
+  "title": "Market Surveillance | Daily Summary",
+  "tags": [
+    "Big Data",
+    "UIR",
+    "Market Surveillance"
+  ],
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "timezone": "Africa/Casablanca",
+  "refresh": "5s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "mode",
+        "label": "Mode",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT 'live'",
+        "definition": "SELECT 'live'",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "live",
+          "value": "live"
+        },
+        "hide": 2
+      },
+      {
+        "name": "symbol",
+        "label": "Symbol",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "definition": "SELECT DISTINCT instrument FROM market_events WHERE mode IN (${mode:sqlstring}) ORDER BY instrument",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "AAPL",
+          "value": "AAPL"
+        },
+        "hide": 2
+      },
+      {
+        "name": "run",
+        "label": "Run",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "questdb"
+        },
+        "query": "SELECT '.*'",
+        "definition": "SELECT '.*'",
+        "refresh": 1,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "hide": 2,
+        "current": {
+          "text": "All live sessions",
+          "value": ".*"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "title": "DAILY OBSERVATIONS",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "description": "### Recorded daily summary\nDagster generates the previous Casablanca calendar day at 02:00. A manually generated current day is provisional. Rankings use observed volume and absolute observed first/last change, not official exchange totals. The table shows the most recent recorded day, independently of the time picker.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Recorded daily summary\nDagster generates the previous Casablanca calendar day at 02:00. A manually generated current day is provisional. Rankings use observed volume and absolute observed first/last change, not official exchange totals. The table shows the most recent recorded day, independently of the time picker."
+      },
+      "id": 1
+    },
+    {
+      "title": "Most recent observed day",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "questdb"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "questdb"
+          },
+          "rawSql": "SELECT market_date,instrument,volume_rank,movement_rank,volume,vwap,trade_count,change_pct,alert_count,quality_count FROM daily_summaries WHERE mode='live' AND market_date=(SELECT max(market_date) FROM daily_summaries WHERE mode='live') ORDER BY volume_rank",
+          "rawQuery": true,
+          "format": "table",
+          "editorMode": "code"
+        }
+      ],
+      "id": 2
+    }
+  ],
+  "links": [
+    {
+      "title": "Market",
+      "url": "/d/market-overview",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Alerts",
+      "url": "/d/market-alerts",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Pipeline",
+      "url": "/d/market-health",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Compare",
+      "url": "/d/market-comparison",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Daily summary",
+      "url": "/d/market-summary",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Replay",
+      "url": "/d/market-replay?var-mode=replay",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": false
+    }
+  ]
+}

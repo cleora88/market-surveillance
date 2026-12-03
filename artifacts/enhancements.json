@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "run_id": "features-2dba3d3334",
+  "vwap_expected": 107.5,
+  "relative_volume_expected": 5,
+  "baseline_expected": 20,
+  "warmup_and_zero_volume": "passed",
+  "rolling_five_window_baseline": "passed",
+  "processed_relative_alerts": 1
+}

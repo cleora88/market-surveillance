@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "run_id": "test-3428c3e53c",
+  "run_id": "test-e3e573a3db",
   "expected_candle": {
     "open_price": 100,
     "high": 104,
@@ -17,5 +17,5 @@
     "spread-v1",
     "volume-v1"
   ],
-  "seconds": 6.536790595999719
+  "seconds": 6.530126279000115
 }

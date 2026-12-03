@@ -100,6 +100,8 @@ def retry_forever(fn, service):
         except KeyboardInterrupt:
             return
         except Exception as exc:
+            if service == 'collector':
+                heartbeat('collector', state='disconnected')
             # Never include provider connection URLs/tokens in logs.
             log.error('%s failed (%s); retrying in %ss', service, type(exc).__name__, delay)
             time.sleep(delay)

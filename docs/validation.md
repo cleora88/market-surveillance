@@ -58,3 +58,11 @@ Provide a user-owned Finnhub key in the ignored .env file and verify exchange/su
 The single-aggregate candle implementation passed the sparse, out-of-order multi-symbol regression and the full incident fixture. Real Finnhub candles were independently compared with normalized source trades, requiring every finalized stored trade window to have a candle. All five configured symbols passed; the dated counts are in artifacts/live-validation.json.
 
 A separate replay of 57 previously received NVDA/GOOGL trades completed at requested 100x speed, producing eight candles and seventeen averages, with zero triggered alerts (not a failure). Its run is real-demo-20261021; actual replay/drain took about 5.28 seconds, excluding SQL submission. This is historical real data, not live reception.
+
+## December 3 enhancements
+
+All eight additions are implemented with the assigned tools. The final suite passed 27 unit/component tests, the existing incident fixture, the VWAP/relative-volume fixture, and 38 Grafana SQL targets across seven dashboards. Tests cover unequal-weight VWAP (107.5), zero quantities, baseline warm-up, symbol isolation, and a five-prior-window rolling baseline (40 with ratio 1.75). One expected relative-volume alert was persisted through Redis in the fixture.
+
+Live indicators contain non-null VWAP and relative volume for all five configured stocks. A real NVDA relative-volume alert was observed. Browser acceptance checked the actual alert link, mode/run selection, event-time bounds, selected alert rows and price/volume context. Link timestamps are strings with the string display unit so Grafana cannot abbreviate them in URLs.
+
+The controlled sink-recovery demonstration paused sinks for ten seconds, queued 50 labeled replay records, restarted sinks and persisted all 50. Latest measured drain time was 3.62 seconds; total execution including pause was 15.58 seconds. No live collection service was stopped for this test and no records were presented as real stock trades. Artifacts: enhancements.json and recovery-demo.json.

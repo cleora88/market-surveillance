@@ -114,3 +114,13 @@ Quality checks monitor the configured SYMBOLS and active feed mode. Test instrum
 Live broker topics retain seven days. Replay topics retain one day; topic metadata itself is not automatically removed. Redis trims only entries older than one day and strictly below the oldest pending/group-delivered boundary. A 100000-entry backlog blocks additional alert publication until processing catches up, leaving events in Redpanda. Redis deduplication keys expire after seven days. QuestDB history and Dagster logs require a storage management policy for longer deployments.
 
 Use at-least-once delivery language. Duplicate suppression and database deduplication are bounded/identity-dependent; they do not create a cross-system transaction. Finnhub fallback IDs can collapse genuinely identical trade messages because that payload lacks a unique exchange trade ID. This is a documented provider limitation.
+
+## Enhanced views and controlled recovery
+
+Use Market for connection state, last-trade age, minute VWAP and relative volume. Compare shows all observed stocks. Daily summary shows the most recent recorded local day. The daily Dagster job still runs at 02:00; run daily_summary_job with an explicit day for a provisional current-day view.
+
+Click an alert ID in Alerts or Replay to open Incident Investigation. The linked window is five minutes before and after the event; source mode and run are preserved. Processed indicates persistence, not human review.
+
+Run `python scripts/recovery_demo.py` from the host project directory. It stops only sinks, queues 50 labeled replay records, waits ten seconds, restarts sinks in a finally block and verifies every record is stored. The Pipeline recovery evidence table shows the measured drain. This is broker/sink recovery, not a claim about exchange traffic or checkpoint recovery. Existing flink_recovery.py separately tests Flink checkpoints.
+
+`./scripts/verify.ps1` now includes the VWAP and relative-volume fixture. Set RELATIVE_VOLUME_THRESHOLD in .env to change the ratio threshold and resubmit Flink deliberately; merely refreshing Grafana cannot alter SQL job configuration.

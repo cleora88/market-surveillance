@@ -5,5 +5,8 @@ docker compose exec -T -e REDIS_TEST_URL=redis://redis:6379/1 -e KAFKA_TEST_BOOT
 if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
 docker compose exec -T dagster-web python scripts/integration.py
 if ($LASTEXITCODE -ne 0) { throw 'Integration test failed' }
+docker compose exec -T dagster-web python scripts/check_enhancements.py
+if ($LASTEXITCODE -ne 0) { throw 'Enhanced analytics checks failed' }
+
 docker compose exec -T dagster-web python scripts/check_dashboards.py
 if ($LASTEXITCODE -ne 0) { throw 'Dashboard query checks failed' }

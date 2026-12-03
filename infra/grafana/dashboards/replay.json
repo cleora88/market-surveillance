@@ -285,7 +285,57 @@
             "showPoints": "never"
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "alert_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Investigate this alert",
+                    "url": "/d/market-incident?var-symbol=${__data.fields[\"instrument\"]}&var-mode=${__data.fields[\"mode\"]}&var-run=${__data.fields[\"run_id\"]}&var-alert=${__data.fields[\"alert_id\"]}&from=${__data.fields[\"investigate_from\"]}&to=${__data.fields[\"investigate_to\"]}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "investigate_from"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              },
+              {
+                "id": "unit",
+                "value": "string"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "investigate_to"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              },
+              {
+                "id": "unit",
+                "value": "string"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "tooltip": {
@@ -303,7 +353,7 @@
             "type": "postgres",
             "uid": "questdb"
           },
-          "rawSql": "SELECT ts,instrument,rule_id,severity,observed_value,status FROM alert_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 100",
+          "rawSql": "SELECT ts,CAST(event_ms-300000 AS STRING) AS investigate_from,CAST(event_ms+300000 AS STRING) AS investigate_to,alert_id,mode,run_id,instrument,rule_id,severity,observed_value,status FROM alert_events WHERE mode IN (${mode:sqlstring}) AND instrument IN (${symbol:sqlstring}) AND run_id ~ '${run:regex}' ORDER BY ts DESC LIMIT 100",
           "rawQuery": true,
           "format": "table",
           "editorMode": "code"
@@ -330,6 +380,20 @@
     {
       "title": "Pipeline",
       "url": "/d/market-health",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Compare",
+      "url": "/d/market-comparison",
+      "type": "link",
+      "keepTime": true,
+      "includeVars": true
+    },
+    {
+      "title": "Daily summary",
+      "url": "/d/market-summary",
       "type": "link",
       "keepTime": true,
       "includeVars": true

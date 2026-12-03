@@ -17,7 +17,7 @@ SCHEMAS = {
     'indicators': ('''record_id SYMBOL,instrument SYMBOL,mode SYMBOL,run_id SYMBOL,source SYMBOL,
       window_ms LONG,end_ms LONG,indicator_type SYMBOL,open_price DOUBLE,high DOUBLE,low DOUBLE,
       close_price DOUBLE,volume DOUBLE,trade_count LONG,average_price DOUBLE,change_pct DOUBLE,
-      processed_ms LONG''', 'record_id,mode,run_id'),
+      processed_ms LONG,vwap DOUBLE,volume_baseline DOUBLE,relative_volume DOUBLE,baseline_count LONG''', 'record_id,mode,run_id'),
     'quality_events': ('''event_id SYMBOL,instrument SYMBOL,mode SYMBOL,run_id SYMBOL,source SYMBOL,
       event_ms LONG,reason SYMBOL,observed_ms LONG''', 'event_id,mode,run_id,reason'),
     'alert_events': ('''alert_id SYMBOL,instrument SYMBOL,mode SYMBOL,run_id SYMBOL,source SYMBOL,
@@ -27,7 +27,8 @@ SCHEMAS = {
       mode SYMBOL,run_id SYMBOL''', 'service,metric,mode,run_id'),
     'daily_summaries': ('''record_id SYMBOL,instrument SYMBOL,mode SYMBOL,run_id SYMBOL,
       market_date SYMBOL,timezone SYMBOL,open_price DOUBLE,close_price DOUBLE,change_pct DOUBLE,
-      alert_count LONG,quality_count LONG,trade_count LONG,generated_ms LONG''', 'record_id'),
+      alert_count LONG,quality_count LONG,trade_count LONG,generated_ms LONG,
+      volume DOUBLE,vwap DOUBLE,volume_rank LONG,movement_rank LONG''', 'record_id'),
     'quarantine': ('''event_id SYMBOL,instrument SYMBOL,mode SYMBOL,run_id SYMBOL,
       reason STRING,raw STRING,observed_ms LONG''', 'event_id,mode,run_id'),
 }
@@ -45,6 +46,12 @@ def bootstrap():
     for table, (schema, keys) in SCHEMAS.items():
         query(f'CREATE TABLE IF NOT EXISTS {table} (ts TIMESTAMP,{schema}) '
               f'TIMESTAMP(ts) PARTITION BY DAY WAL DEDUP UPSERT KEYS(ts,{keys})')
+        # Additive migrations preserve existing rows and persistent volumes.
+        existing_columns = {c['column'] for c in query(f"SELECT * FROM table_columns('{table}')")}
+        for definition in schema.split(','):
+            name, kind = definition.strip().split()
+            if name not in existing_columns:
+                query(f'ALTER TABLE {table} ADD COLUMN {name} {kind}')
     topics = ['market.quarantine'] + [f'market.{channel}.{kind}'
               for channel in ('live', 'replay')
               for kind in ('raw', 'normalized', 'indicators', 'alerts', 'quality')]

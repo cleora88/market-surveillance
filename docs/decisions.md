@@ -32,3 +32,11 @@ Docker Desktop Linux engine is running. All required service images built or dow
 ## University report preferences
 
 When creating the final UIR report, read C:/Users/User/Documents/UIR/report_preferences.md and use C:/Users/User/Documents/UIR/UIR_logo.png. Student: Zouhair Eouichak. Default group: TP B.
+
+## 2026 12 03 Eight enhancements
+
+Keep the assigned stack and existing rules. Add quantity-weighted prices and a per-stock trailing observed-volume baseline in Flink SQL, not Python. Use five preceding nonempty minute windows with a three-window warm-up; omit ratios when baseline volume is zero. Collector sessions keep baselines isolated after restarts.
+
+Add explicit waiting/disconnected/unknown feed states rather than claiming the market is open or closed. Comparison and daily ranks describe only received trades. Schema changes are additive and preserve volume data. Do not remove old volumes or synthesize missing market activity.
+
+Demonstrate controlled recovery by pausing only the storage sink while live collection stays active. Recovery fixtures are labeled replay and stored separately. Run Docker control from the host, not from Dagster containers; no new Docker socket permissions are required.

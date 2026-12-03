@@ -1,5 +1,29 @@
 [
   {
+    "dashboard": "incident",
+    "panel": "Selected alert",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "incident",
+    "panel": "Trade prices around incident",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "incident",
+    "panel": "Volume and baseline",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "incident",
+    "panel": "Trade evidence",
+    "status": 200,
+    "errors": []
+  },
+  {
     "dashboard": "market",
     "panel": "One-minute candles",
     "status": 200,
@@ -38,6 +62,36 @@
   {
     "dashboard": "market",
     "panel": "Latest received trade (UTC)",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Live feed connection",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Last observed trade age",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "One-minute VWAP",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "market",
+    "panel": "Relative traded volume",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "summary",
+    "panel": "Most recent observed day",
     "status": 200,
     "errors": []
   },
@@ -122,6 +176,54 @@
   {
     "dashboard": "health",
     "panel": "Quarantine",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Live result backlog",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Backlog measurement errors",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Recovery demonstration evidence",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Broker input events per second",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "health",
+    "panel": "Live feed state",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "comparison",
+    "panel": "Observed change and volume",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "comparison",
+    "panel": "Minute volume by stock",
+    "status": 200,
+    "errors": []
+  },
+  {
+    "dashboard": "comparison",
+    "panel": "Minute change by stock",
     "status": 200,
     "errors": []
   }
