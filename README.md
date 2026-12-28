@@ -75,6 +75,8 @@ The first build downloads the pinned images and Python dependencies. Dagster aut
 
 Grafana uses username `admin` and the password in `GRAFANA_ADMIN_PASSWORD`. Configure it before the first startup. Host ports bind to loopback; these addresses are not public sharing links.
 
+If another project already uses the Grafana or Dagster ports, see [running alongside another local project](docs/runbook.md#run-alongside-another-local-project).
+
 ### Stop and restart
 
 ```powershell

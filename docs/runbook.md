@@ -27,6 +27,30 @@ Interfaces:
 
 Grafana default demo password is `market-demo-change-me`. Editing .env after first startup does not rotate an existing Grafana account password; use Grafana user settings or its admin reset command. Services bind host ports to loopback. Share dashboards through local browser access or an approved authenticated deployment; public snapshots are not automatically published.
 
+## Run alongside another local project
+
+If ports 3000 and 3001 are already in use, create `tmp/compose.demo-ports.yaml` with the following Compose override. Check that ports 3100, 3101, 8081, 9000, 8812 and 19092 are available first.
+
+```yaml
+services:
+  grafana:
+    ports: !override ["127.0.0.1:3100:3000"]
+    environment:
+      GF_SERVER_ROOT_URL: http://localhost:3100/
+  dagster-web:
+    ports: !override ["127.0.0.1:3101:3000"]
+```
+
+In PowerShell, from the project directory:
+
+```powershell
+$env:COMPOSE_FILE = 'compose.yaml;tmp/compose.demo-ports.yaml'
+docker compose config --quiet
+./scripts/start.ps1 -SkipBuild
+```
+
+Omit `-SkipBuild` if the project images are missing or need rebuilding. Open [Grafana on 3100](http://localhost:3100/d/market-overview) and [Dagster on 3101](http://localhost:3101). The startup banner and embedded Dagster dashboard links show the default ports. Open Dagster using the alternate address while this override is active. Flink remains on 8081. Use the same Compose configuration when stopping the project, then remove `COMPOSE_FILE` from that PowerShell session before working with another stack.
+
 ## Verify
 
 ```powershell
