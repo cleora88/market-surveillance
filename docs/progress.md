@@ -16,6 +16,10 @@ The live Finnhub pipeline uses every assigned technology. Seven Grafana dashboar
 
 Detailed results are in [validation.md](validation.md). This is a recorded verification snapshot, not a statement that the services are currently running.
 
+## Fresh-clone check
+
+On 28 December 2026, a new GitHub clone built and started under Docker Desktop on Windows using isolated ports and fresh volumes. The Python dependency layer built without cache, Dagster submitted the Flink job, and synthetic trades reached QuestDB without a Finnhub key. The verifier passed 27 unit and component tests, both Flink fixtures, and 38 Grafana queries.
+
 ## Next steps
 
 - Rehearse each group member's component and the complete December demonstration.

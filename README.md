@@ -77,6 +77,22 @@ Grafana uses username `admin` and the password in `GRAFANA_ADMIN_PASSWORD`. Conf
 
 If another project already uses the Grafana or Dagster ports, see [running alongside another local project](docs/runbook.md#run-alongside-another-local-project).
 
+### Check a fresh clone without a Finnhub key
+
+From the repository directory with Docker Desktop running:
+
+```powershell
+./scripts/start.ps1 -SyntheticTest
+```
+
+Open [Flink](http://localhost:8081) and wait for `market-live-analytics` to show **RUNNING**. Then check that events are reaching QuestDB:
+
+```powershell
+(Invoke-RestMethod 'http://localhost:9000/exec?query=SELECT%20count()%20FROM%20market_events%20WHERE%20mode%3D%27synthetic%27').dataset
+```
+
+The count should rise while the test feed is running. The main Grafana dashboards show live trades, so their market panels can be empty during this check. To switch to real trades, put your own Finnhub key in the local `.env` and run `./scripts/start.ps1 -SkipBuild`. Give the live feed time to receive trades, and check the connection status in Grafana.
+
 ### Stop and restart
 
 ```powershell
