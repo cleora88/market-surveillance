@@ -152,3 +152,8 @@ artifacts/   Selected verification results and screenshots
 ```
 
 Container builds use `requirements.lock`. `requirements.txt` records the direct dependencies. Generated reports, local environments, credentials, and raw logs are excluded from the repository.
+
+## Final deliverables
+
+- [Final project report (PDF)](docs/deliverables/Group_19_Project_Report.pdf)
+- [Final presentation (PowerPoint)](docs/deliverables/Group_19_Final_Presentation.pptx)
